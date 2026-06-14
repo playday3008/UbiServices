@@ -1,4 +1,7 @@
-﻿namespace UbiServices
+﻿using System;
+using System.IO;
+
+namespace UbiServices
 {
     public class Debug
     {

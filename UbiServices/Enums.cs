@@ -1,4 +1,6 @@
-﻿namespace UbiServices
+﻿using System.Collections.Generic;
+
+namespace UbiServices
 {
     public class Enums
     {

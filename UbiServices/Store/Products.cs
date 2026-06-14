@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace UbiServices.Store;
 
-public partial class Products
+public class Products
 {
     /// <summary>
     /// Getting the Storefront data from productIds
@@ -19,7 +19,7 @@ public partial class Products
     /// <returns>JObject or Null</returns>
     public static async Task<JsonNode?> GetStoreFrontByProductsAsync(Enums.CountryCode countrycode, List<string> products, List<string> expands, bool IsPC = true, Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10)
     {
-        string store = "";
+        string store;
         if (IsPC)
         {
             store = "_uplaypc";
@@ -31,7 +31,7 @@ public partial class Products
         string URL = $"https://store.ubi.com/s/{countrycode.ToString()}{store}/dw/shop/{prodversion.ToString()}/products/(";
         string URL_End = ")?client_id=2a3b13e8-a80b-4795-853a-4cd52645919b";
 
-        if (products == null || products.Count == 0)
+        if (products.Count == 0)
         {
             return null;
         }
@@ -45,7 +45,7 @@ public partial class Products
             URL += productwithcommas + URL_End;
         }
 
-        if (expands == null || expands.Count == 0)
+        if (expands.Count == 0)
         {
             //Do nothing or debug print
         }

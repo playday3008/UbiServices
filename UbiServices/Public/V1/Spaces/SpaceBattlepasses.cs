@@ -13,6 +13,7 @@ public partial class V1
         /// Get Space Battlepasses
         /// </summary>
         /// <param name="SpaceId">Space Id</param>
+        /// <param name="AuthTicket"></param>
         /// <returns>JObject or Null</returns>
         public static async Task<JsonNode?> GetSpaceBattlepassesAsync(string SpaceId, string AuthTicket)
         {

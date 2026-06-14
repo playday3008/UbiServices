@@ -6,17 +6,17 @@ namespace UbiServices;
 public class Debug
 {
     public static bool isDebug = false;
-    public static void PWDebug(object obj)
+    public static void PWDebug(object? obj)
     {
-        if (isDebug == true && obj != null)
+        if (isDebug && obj != null)
         {
             Console.WriteLine(obj.ToString());
             WriteDebug(obj.ToString()!);
         }
     }
-    public static void PWDebug(object obj, string logname)
+    public static void PWDebug(object? obj, string logname)
     {
-        if (isDebug == true && obj != null)
+        if (isDebug && obj != null)
         {
             Console.WriteLine(obj.ToString());
             WriteDebug(obj.ToString()!, logname);
@@ -24,7 +24,7 @@ public class Debug
     }
     public static void PrintDebug(object obj)
     {
-        if (isDebug == true)
+        if (isDebug)
         {
             Console.WriteLine(obj.ToString());
         }
@@ -32,7 +32,7 @@ public class Debug
 
     public static void WriteDebug(string strLog, string logname = "debug_services.txt")
     {
-        if (isDebug == true)
+        if (isDebug)
         {
             File.AppendAllText(logname, strLog + "\n");
         }
@@ -40,14 +40,14 @@ public class Debug
 
     public static void WriteBytes(byte[] bytes, string logname = "debug_services.txt")
     {
-        if (isDebug == true)
+        if (isDebug)
         {
             File.WriteAllBytes(logname, bytes);
         }
     }
     public static void WriteText(string text, string logname = "debug_services.txt")
     {
-        if (isDebug == true)
+        if (isDebug)
         {
             File.WriteAllText(logname, text);
         }

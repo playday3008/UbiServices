@@ -43,7 +43,7 @@ public partial class V3
         string URL = $"{URL_Users}{UserId}";
 
 
-        if (fields == null || fields.Count == 0)
+        if (fields.Count == 0)
         {
             //Just normal request should do anything
         }

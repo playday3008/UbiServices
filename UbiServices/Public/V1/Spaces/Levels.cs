@@ -23,7 +23,7 @@ public partial class V1
 
         public static async Task<JsonNode?> GetLevelsAsync(string ticket, List<string> levels)
         {
-            string jointed = "";
+            string jointed;
             if (levels.Count == 1)
             {
                 jointed = levels[0];

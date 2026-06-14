@@ -1,352 +1,362 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace UbiServices.Records
 {
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
     #region Login
     public record LoginJson(
-            [property: JsonProperty("platformType", NullValueHandling = NullValueHandling.Ignore)] string PlatformType,
-            [property: JsonProperty("ticket", NullValueHandling = NullValueHandling.Ignore)] string Ticket,
-            [property: JsonProperty("twoFactorAuthenticationTicket", NullValueHandling = NullValueHandling.Ignore)] string TwoFactorAuthenticationTicket,
-            [property: JsonProperty("profileId", NullValueHandling = NullValueHandling.Ignore)] string ProfileId,
-            [property: JsonProperty("userId", NullValueHandling = NullValueHandling.Ignore)] string UserId,
-            [property: JsonProperty("nameOnPlatform", NullValueHandling = NullValueHandling.Ignore)] string NameOnPlatform,
-            [property: JsonProperty("environment", NullValueHandling = NullValueHandling.Ignore)] string Environment,
-            [property: JsonProperty("expiration", NullValueHandling = NullValueHandling.Ignore)] DateTime? Expiration,
-            [property: JsonProperty("spaceId", NullValueHandling = NullValueHandling.Ignore)] string SpaceId,
-            [property: JsonProperty("clientIp", NullValueHandling = NullValueHandling.Ignore)] string ClientIp,
-            [property: JsonProperty("clientIpCountry", NullValueHandling = NullValueHandling.Ignore)] string ClientIpCountry,
-            [property: JsonProperty("serverTime", NullValueHandling = NullValueHandling.Ignore)] DateTime? ServerTime,
-            [property: JsonProperty("sessionId", NullValueHandling = NullValueHandling.Ignore)] string SessionId,
-            [property: JsonProperty("sessionKey", NullValueHandling = NullValueHandling.Ignore)] string SessionKey,
-            [property: JsonProperty("rememberMeTicket", NullValueHandling = NullValueHandling.Ignore)] string RememberMeTicket,
-            [property: JsonProperty("rememberDeviceTicket", NullValueHandling = NullValueHandling.Ignore)] string RememberDeviceTicket
+            [property: JsonPropertyName("platformType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string PlatformType,
+            [property: JsonPropertyName("ticket")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Ticket,
+            [property: JsonPropertyName("twoFactorAuthenticationTicket")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string TwoFactorAuthenticationTicket,
+            [property: JsonPropertyName("profileId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ProfileId,
+            [property: JsonPropertyName("userId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string UserId,
+            [property: JsonPropertyName("nameOnPlatform")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string NameOnPlatform,
+            [property: JsonPropertyName("environment")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Environment,
+            [property: JsonPropertyName("expiration")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? Expiration,
+            [property: JsonPropertyName("spaceId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SpaceId,
+            [property: JsonPropertyName("clientIp")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ClientIp,
+            [property: JsonPropertyName("clientIpCountry")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ClientIpCountry,
+            [property: JsonPropertyName("serverTime")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? ServerTime,
+            [property: JsonPropertyName("sessionId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SessionId,
+            [property: JsonPropertyName("sessionKey")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SessionKey,
+            [property: JsonPropertyName("rememberMeTicket")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string RememberMeTicket,
+            [property: JsonPropertyName("rememberDeviceTicket")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string RememberDeviceTicket
     );
     #endregion
     #region UsersMe
     public record UsersMe(
-        [property: JsonProperty("userId", NullValueHandling = NullValueHandling.Ignore)] string UserId,
-        [property: JsonProperty("username", NullValueHandling = NullValueHandling.Ignore)] string Username,
-        [property: JsonProperty("nameOnPlatform", NullValueHandling = NullValueHandling.Ignore)] string NameOnPlatform,
-        [property: JsonProperty("accountIssues", NullValueHandling = NullValueHandling.Ignore)] object AccountIssues,
-        [property: JsonProperty("communicationOptIn", NullValueHandling = NullValueHandling.Ignore)] bool? CommunicationOptIn,
-        [property: JsonProperty("communicationThirdPartyOptIn", NullValueHandling = NullValueHandling.Ignore)] bool? CommunicationThirdPartyOptIn,
-        [property: JsonProperty("country", NullValueHandling = NullValueHandling.Ignore)] string Country,
-        [property: JsonProperty("dateCreated", NullValueHandling = NullValueHandling.Ignore)] DateTime? DateCreated,
-        [property: JsonProperty("dateAnonymized", NullValueHandling = NullValueHandling.Ignore)] object DateAnonymized,
-        [property: JsonProperty("dateOfBirth", NullValueHandling = NullValueHandling.Ignore)] DateTime? DateOfBirth,
-        [property: JsonProperty("email", NullValueHandling = NullValueHandling.Ignore)] string Email,
-        [property: JsonProperty("firstName", NullValueHandling = NullValueHandling.Ignore)] string FirstName,
-        [property: JsonProperty("gender", NullValueHandling = NullValueHandling.Ignore)] string Gender,
-        [property: JsonProperty("hasAcceptedLegalOptins", NullValueHandling = NullValueHandling.Ignore)] bool? HasAcceptedLegalOptins,
-        [property: JsonProperty("lastName", NullValueHandling = NullValueHandling.Ignore)] string LastName,
-        [property: JsonProperty("preferredLanguage", NullValueHandling = NullValueHandling.Ignore)] string PreferredLanguage,
-        [property: JsonProperty("status", NullValueHandling = NullValueHandling.Ignore)] Status Status,
-        [property: JsonProperty("phone", NullValueHandling = NullValueHandling.Ignore)] object Phone,
-        [property: JsonProperty("accountType", NullValueHandling = NullValueHandling.Ignore)] string AccountType,
-        [property: JsonProperty("ageGroup", NullValueHandling = NullValueHandling.Ignore)] string AgeGroup
+        [property: JsonPropertyName("userId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string UserId,
+        [property: JsonPropertyName("username")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Username,
+        [property: JsonPropertyName("nameOnPlatform")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string NameOnPlatform,
+        [property: JsonPropertyName("accountIssues")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object AccountIssues,
+        [property: JsonPropertyName("communicationOptIn")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? CommunicationOptIn,
+        [property: JsonPropertyName("communicationThirdPartyOptIn")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? CommunicationThirdPartyOptIn,
+        [property: JsonPropertyName("country")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Country,
+        [property: JsonPropertyName("dateCreated")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? DateCreated,
+        [property: JsonPropertyName("dateAnonymized")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object DateAnonymized,
+        [property: JsonPropertyName("dateOfBirth")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? DateOfBirth,
+        [property: JsonPropertyName("email")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Email,
+        [property: JsonPropertyName("firstName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string FirstName,
+        [property: JsonPropertyName("gender")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Gender,
+        [property: JsonPropertyName("hasAcceptedLegalOptins")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? HasAcceptedLegalOptins,
+        [property: JsonPropertyName("lastName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string LastName,
+        [property: JsonPropertyName("preferredLanguage")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string PreferredLanguage,
+        [property: JsonPropertyName("status")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Status Status,
+        [property: JsonPropertyName("phone")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object Phone,
+        [property: JsonPropertyName("accountType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string AccountType,
+        [property: JsonPropertyName("ageGroup")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string AgeGroup
     );
 
     public record Status(
-        [property: JsonProperty("autoGeneratedUsername", NullValueHandling = NullValueHandling.Ignore)] bool? AutoGeneratedUsername,
-        [property: JsonProperty("dateOfBirthApproximated", NullValueHandling = NullValueHandling.Ignore)] bool? DateOfBirthApproximated,
-        [property: JsonProperty("invalidEmail", NullValueHandling = NullValueHandling.Ignore)] bool? InvalidEmail,
-        [property: JsonProperty("missingRequiredInformation", NullValueHandling = NullValueHandling.Ignore)] bool? MissingRequiredInformation,
-        [property: JsonProperty("pendingDeactivation", NullValueHandling = NullValueHandling.Ignore)] bool? PendingDeactivation,
-        [property: JsonProperty("targetDeactivationDate", NullValueHandling = NullValueHandling.Ignore)] object TargetDeactivationDate,
-        [property: JsonProperty("recoveringPassword", NullValueHandling = NullValueHandling.Ignore)] bool? RecoveringPassword,
-        [property: JsonProperty("passwordUpdateRequired", NullValueHandling = NullValueHandling.Ignore)] bool? PasswordUpdateRequired,
-        [property: JsonProperty("reserved", NullValueHandling = NullValueHandling.Ignore)] bool? Reserved,
-        [property: JsonProperty("changeEmailPending", NullValueHandling = NullValueHandling.Ignore)] bool? ChangeEmailPending,
-        [property: JsonProperty("inactiveAccount", NullValueHandling = NullValueHandling.Ignore)] bool? InactiveAccount,
-        [property: JsonProperty("generalStatus", NullValueHandling = NullValueHandling.Ignore)] string GeneralStatus,
-        [property: JsonProperty("suspiciousActivity", NullValueHandling = NullValueHandling.Ignore)] bool? SuspiciousActivity,
-        [property: JsonProperty("locked", NullValueHandling = NullValueHandling.Ignore)] bool? Locked,
-        [property: JsonProperty("minor", NullValueHandling = NullValueHandling.Ignore)] bool? Minor,
-        [property: JsonProperty("testAccount", NullValueHandling = NullValueHandling.Ignore)] bool? TestAccount,
-        [property: JsonProperty("phoneActivated", NullValueHandling = NullValueHandling.Ignore)] bool? PhoneActivated,
-        [property: JsonProperty("phoneSanctioned", NullValueHandling = NullValueHandling.Ignore)] bool? PhoneSanctioned
+        [property: JsonPropertyName("autoGeneratedUsername")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? AutoGeneratedUsername,
+        [property: JsonPropertyName("dateOfBirthApproximated")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? DateOfBirthApproximated,
+        [property: JsonPropertyName("invalidEmail")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? InvalidEmail,
+        [property: JsonPropertyName("missingRequiredInformation")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? MissingRequiredInformation,
+        [property: JsonPropertyName("pendingDeactivation")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? PendingDeactivation,
+        [property: JsonPropertyName("targetDeactivationDate")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object TargetDeactivationDate,
+        [property: JsonPropertyName("recoveringPassword")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? RecoveringPassword,
+        [property: JsonPropertyName("passwordUpdateRequired")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? PasswordUpdateRequired,
+        [property: JsonPropertyName("reserved")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Reserved,
+        [property: JsonPropertyName("changeEmailPending")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? ChangeEmailPending,
+        [property: JsonPropertyName("inactiveAccount")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? InactiveAccount,
+        [property: JsonPropertyName("generalStatus")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string GeneralStatus,
+        [property: JsonPropertyName("suspiciousActivity")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? SuspiciousActivity,
+        [property: JsonPropertyName("locked")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Locked,
+        [property: JsonPropertyName("minor")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Minor,
+        [property: JsonPropertyName("testAccount")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? TestAccount,
+        [property: JsonPropertyName("phoneActivated")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? PhoneActivated,
+        [property: JsonPropertyName("phoneSanctioned")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? PhoneSanctioned
     );
     #endregion
     #region ProfilesFriends
     public record ProfilesFriends(
-        [property: JsonProperty("friends", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<Friend> Friends
+        [property: JsonPropertyName("friends")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<Friend> Friends
     );
     public record Friend(
-        [property: JsonProperty("pid", NullValueHandling = NullValueHandling.Ignore)] string Pid,
-        [property: JsonProperty("state", NullValueHandling = NullValueHandling.Ignore)] string State,
-        [property: JsonProperty("isFavorite", NullValueHandling = NullValueHandling.Ignore)] bool? IsFavorite,
-        [property: JsonProperty("nickname", NullValueHandling = NullValueHandling.Ignore)] string Nickname,
-        [property: JsonProperty("lastModified", NullValueHandling = NullValueHandling.Ignore)] DateTime? LastModified,
-        [property: JsonProperty("friendshipDate", NullValueHandling = NullValueHandling.Ignore)] DateTime? FriendshipDate
+        [property: JsonPropertyName("pid")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Pid,
+        [property: JsonPropertyName("state")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string State,
+        [property: JsonPropertyName("isFavorite")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? IsFavorite,
+        [property: JsonPropertyName("nickname")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Nickname,
+        [property: JsonPropertyName("lastModified")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? LastModified,
+        [property: JsonPropertyName("friendshipDate")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? FriendshipDate
     );
     #endregion
     #region VxApplications
     public record V1Applications(
-        [property: JsonProperty("applicationId", NullValueHandling = NullValueHandling.Ignore)] string ApplicationId,
-        [property: JsonProperty("name", NullValueHandling = NullValueHandling.Ignore)] string Name,
-        [property: JsonProperty("platform", NullValueHandling = NullValueHandling.Ignore)] string Platform,
-        [property: JsonProperty("spaceId", NullValueHandling = NullValueHandling.Ignore)] string SpaceId,
-        [property: JsonProperty("overrideResponse", NullValueHandling = NullValueHandling.Ignore)] object OverrideResponse
+        [property: JsonPropertyName("applicationId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ApplicationId,
+        [property: JsonPropertyName("name")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Name,
+        [property: JsonPropertyName("platform")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Platform,
+        [property: JsonPropertyName("spaceId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SpaceId,
+        [property: JsonPropertyName("overrideResponse")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object OverrideResponse
     );
 
     public record AgeRating(
-    [property: JsonProperty("ratingSystem", NullValueHandling = NullValueHandling.Ignore)] object RatingSystem,
-    [property: JsonProperty("ratingImage", NullValueHandling = NullValueHandling.Ignore)] object RatingImage,
-    [property: JsonProperty("descriptors", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<object> Descriptors
+    [property: JsonPropertyName("ratingSystem")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object RatingSystem,
+    [property: JsonPropertyName("ratingImage")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object RatingImage,
+    [property: JsonPropertyName("descriptors")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<object> Descriptors
 );
 
     public record Images(
-        [property: JsonProperty("lowThumbnail", NullValueHandling = NullValueHandling.Ignore)] string LowThumbnail,
-        [property: JsonProperty("highThumbnail", NullValueHandling = NullValueHandling.Ignore)] string HighThumbnail,
-        [property: JsonProperty("background", NullValueHandling = NullValueHandling.Ignore)] string Background,
-        [property: JsonProperty("lowLogo", NullValueHandling = NullValueHandling.Ignore)] string LowLogo,
-        [property: JsonProperty("highLogo", NullValueHandling = NullValueHandling.Ignore)] string HighLogo,
-        [property: JsonProperty("lowBoxArt", NullValueHandling = NullValueHandling.Ignore)] string LowBoxArt,
-        [property: JsonProperty("highBoxArt", NullValueHandling = NullValueHandling.Ignore)] string HighBoxArt
+        [property: JsonPropertyName("lowThumbnail")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string LowThumbnail,
+        [property: JsonPropertyName("highThumbnail")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string HighThumbnail,
+        [property: JsonPropertyName("background")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Background,
+        [property: JsonPropertyName("lowLogo")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string LowLogo,
+        [property: JsonPropertyName("highLogo")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string HighLogo,
+        [property: JsonPropertyName("lowBoxArt")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string LowBoxArt,
+        [property: JsonPropertyName("highBoxArt")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string HighBoxArt
     );
 
     public record V2Applications(
-        [property: JsonProperty("applicationId", NullValueHandling = NullValueHandling.Ignore)] string ApplicationId,
-        [property: JsonProperty("name", NullValueHandling = NullValueHandling.Ignore)] string Name,
-        [property: JsonProperty("platform", NullValueHandling = NullValueHandling.Ignore)] string Platform,
-        [property: JsonProperty("spaceId", NullValueHandling = NullValueHandling.Ignore)] string SpaceId,
-        [property: JsonProperty("overrideResponse", NullValueHandling = NullValueHandling.Ignore)] object OverrideResponse,
-        [property: JsonProperty("genre", NullValueHandling = NullValueHandling.Ignore)] object Genre,
-        [property: JsonProperty("displayName", NullValueHandling = NullValueHandling.Ignore)] string DisplayName,
-        [property: JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)] string Description,
-        [property: JsonProperty("images", NullValueHandling = NullValueHandling.Ignore)] Images Images,
-        [property: JsonProperty("ageRating", NullValueHandling = NullValueHandling.Ignore)] AgeRating AgeRating
+        [property: JsonPropertyName("applicationId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ApplicationId,
+        [property: JsonPropertyName("name")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Name,
+        [property: JsonPropertyName("platform")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Platform,
+        [property: JsonPropertyName("spaceId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SpaceId,
+        [property: JsonPropertyName("overrideResponse")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object OverrideResponse,
+        [property: JsonPropertyName("genre")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object Genre,
+        [property: JsonPropertyName("displayName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string DisplayName,
+        [property: JsonPropertyName("description")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Description,
+        [property: JsonPropertyName("images")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Images Images,
+        [property: JsonPropertyName("ageRating")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] AgeRating AgeRating
     );
     #endregion
     #region V2UserME
     public record Profile(
-        [property: JsonProperty("idOnPlatform", NullValueHandling = NullValueHandling.Ignore)] string IdOnPlatform,
-        [property: JsonProperty("nameOnPlatform", NullValueHandling = NullValueHandling.Ignore)] string NameOnPlatform,
-        [property: JsonProperty("platformType", NullValueHandling = NullValueHandling.Ignore)] string PlatformType,
-        [property: JsonProperty("profileId", NullValueHandling = NullValueHandling.Ignore)] string ProfileId,
-        [property: JsonProperty("userId", NullValueHandling = NullValueHandling.Ignore)] string UserId
+        [property: JsonPropertyName("idOnPlatform")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string IdOnPlatform,
+        [property: JsonPropertyName("nameOnPlatform")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string NameOnPlatform,
+        [property: JsonPropertyName("platformType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string PlatformType,
+        [property: JsonPropertyName("profileId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ProfileId,
+        [property: JsonPropertyName("userId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string UserId
     );
 
     public record v2UserMe(
-        [property: JsonProperty("userId", NullValueHandling = NullValueHandling.Ignore)] string UserId,
-        [property: JsonProperty("username", NullValueHandling = NullValueHandling.Ignore)] string Username,
-        [property: JsonProperty("nameOnPlatform", NullValueHandling = NullValueHandling.Ignore)] object NameOnPlatform,
-        [property: JsonProperty("accountIssues", NullValueHandling = NullValueHandling.Ignore)] object AccountIssues,
-        [property: JsonProperty("communicationOptIn", NullValueHandling = NullValueHandling.Ignore)] bool? CommunicationOptIn,
-        [property: JsonProperty("communicationThirdPartyOptIn", NullValueHandling = NullValueHandling.Ignore)] bool? CommunicationThirdPartyOptIn,
-        [property: JsonProperty("country", NullValueHandling = NullValueHandling.Ignore)] string Country,
-        [property: JsonProperty("dateCreated", NullValueHandling = NullValueHandling.Ignore)] DateTime? DateCreated,
-        [property: JsonProperty("dateAnonymized", NullValueHandling = NullValueHandling.Ignore)] object DateAnonymized,
-        [property: JsonProperty("dateOfBirth", NullValueHandling = NullValueHandling.Ignore)] DateTime? DateOfBirth,
-        [property: JsonProperty("email", NullValueHandling = NullValueHandling.Ignore)] string Email,
-        [property: JsonProperty("firstName", NullValueHandling = NullValueHandling.Ignore)] string FirstName,
-        [property: JsonProperty("gender", NullValueHandling = NullValueHandling.Ignore)] string Gender,
-        [property: JsonProperty("hasAcceptedLegalOptins", NullValueHandling = NullValueHandling.Ignore)] bool? HasAcceptedLegalOptins,
-        [property: JsonProperty("lastName", NullValueHandling = NullValueHandling.Ignore)] string LastName,
-        [property: JsonProperty("preferredLanguage", NullValueHandling = NullValueHandling.Ignore)] string PreferredLanguage,
-        [property: JsonProperty("status", NullValueHandling = NullValueHandling.Ignore)] v2Status Status,
-        [property: JsonProperty("phone", NullValueHandling = NullValueHandling.Ignore)] object Phone,
-        [property: JsonProperty("profiles", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<Profile> Profiles,
-        [property: JsonProperty("accountType", NullValueHandling = NullValueHandling.Ignore)] string AccountType,
-        [property: JsonProperty("ageGroup", NullValueHandling = NullValueHandling.Ignore)] string AgeGroup
+        [property: JsonPropertyName("userId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string UserId,
+        [property: JsonPropertyName("username")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Username,
+        [property: JsonPropertyName("nameOnPlatform")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object NameOnPlatform,
+        [property: JsonPropertyName("accountIssues")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object AccountIssues,
+        [property: JsonPropertyName("communicationOptIn")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? CommunicationOptIn,
+        [property: JsonPropertyName("communicationThirdPartyOptIn")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? CommunicationThirdPartyOptIn,
+        [property: JsonPropertyName("country")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Country,
+        [property: JsonPropertyName("dateCreated")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? DateCreated,
+        [property: JsonPropertyName("dateAnonymized")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object DateAnonymized,
+        [property: JsonPropertyName("dateOfBirth")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? DateOfBirth,
+        [property: JsonPropertyName("email")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Email,
+        [property: JsonPropertyName("firstName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string FirstName,
+        [property: JsonPropertyName("gender")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Gender,
+        [property: JsonPropertyName("hasAcceptedLegalOptins")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? HasAcceptedLegalOptins,
+        [property: JsonPropertyName("lastName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string LastName,
+        [property: JsonPropertyName("preferredLanguage")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string PreferredLanguage,
+        [property: JsonPropertyName("status")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] v2Status Status,
+        [property: JsonPropertyName("phone")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object Phone,
+        [property: JsonPropertyName("profiles")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<Profile> Profiles,
+        [property: JsonPropertyName("accountType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string AccountType,
+        [property: JsonPropertyName("ageGroup")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string AgeGroup
     );
 
     public record v2Status(
-        [property: JsonProperty("autoGeneratedUsername", NullValueHandling = NullValueHandling.Ignore)] bool? AutoGeneratedUsername,
-        [property: JsonProperty("dateOfBirthApproximated", NullValueHandling = NullValueHandling.Ignore)] bool? DateOfBirthApproximated,
-        [property: JsonProperty("invalidEmail", NullValueHandling = NullValueHandling.Ignore)] bool? InvalidEmail,
-        [property: JsonProperty("missingRequiredInformation", NullValueHandling = NullValueHandling.Ignore)] bool? MissingRequiredInformation,
-        [property: JsonProperty("pendingDeactivation", NullValueHandling = NullValueHandling.Ignore)] bool? PendingDeactivation,
-        [property: JsonProperty("targetDeactivationDate", NullValueHandling = NullValueHandling.Ignore)] object TargetDeactivationDate,
-        [property: JsonProperty("recoveringPassword", NullValueHandling = NullValueHandling.Ignore)] bool? RecoveringPassword,
-        [property: JsonProperty("passwordUpdateRequired", NullValueHandling = NullValueHandling.Ignore)] bool? PasswordUpdateRequired,
-        [property: JsonProperty("reserved", NullValueHandling = NullValueHandling.Ignore)] bool? Reserved,
-        [property: JsonProperty("changeEmailPending", NullValueHandling = NullValueHandling.Ignore)] bool? ChangeEmailPending,
-        [property: JsonProperty("inactiveAccount", NullValueHandling = NullValueHandling.Ignore)] bool? InactiveAccount,
-        [property: JsonProperty("generalStatus", NullValueHandling = NullValueHandling.Ignore)] string GeneralStatus,
-        [property: JsonProperty("suspiciousActivity", NullValueHandling = NullValueHandling.Ignore)] bool? SuspiciousActivity,
-        [property: JsonProperty("locked", NullValueHandling = NullValueHandling.Ignore)] bool? Locked,
-        [property: JsonProperty("minor", NullValueHandling = NullValueHandling.Ignore)] bool? Minor,
-        [property: JsonProperty("testAccount", NullValueHandling = NullValueHandling.Ignore)] bool? TestAccount,
-        [property: JsonProperty("phoneActivated", NullValueHandling = NullValueHandling.Ignore)] bool? PhoneActivated,
-        [property: JsonProperty("phoneSanctioned", NullValueHandling = NullValueHandling.Ignore)] bool? PhoneSanctioned
+        [property: JsonPropertyName("autoGeneratedUsername")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? AutoGeneratedUsername,
+        [property: JsonPropertyName("dateOfBirthApproximated")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? DateOfBirthApproximated,
+        [property: JsonPropertyName("invalidEmail")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? InvalidEmail,
+        [property: JsonPropertyName("missingRequiredInformation")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? MissingRequiredInformation,
+        [property: JsonPropertyName("pendingDeactivation")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? PendingDeactivation,
+        [property: JsonPropertyName("targetDeactivationDate")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object TargetDeactivationDate,
+        [property: JsonPropertyName("recoveringPassword")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? RecoveringPassword,
+        [property: JsonPropertyName("passwordUpdateRequired")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? PasswordUpdateRequired,
+        [property: JsonPropertyName("reserved")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Reserved,
+        [property: JsonPropertyName("changeEmailPending")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? ChangeEmailPending,
+        [property: JsonPropertyName("inactiveAccount")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? InactiveAccount,
+        [property: JsonPropertyName("generalStatus")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string GeneralStatus,
+        [property: JsonPropertyName("suspiciousActivity")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? SuspiciousActivity,
+        [property: JsonPropertyName("locked")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Locked,
+        [property: JsonPropertyName("minor")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Minor,
+        [property: JsonPropertyName("testAccount")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? TestAccount,
+        [property: JsonPropertyName("phoneActivated")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? PhoneActivated,
+        [property: JsonPropertyName("phoneSanctioned")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? PhoneSanctioned
     );
     #endregion
     #region catalog
     public record AgeRatingGame(
-        [property: JsonProperty("system", NullValueHandling = NullValueHandling.Ignore)] string System,
-        [property: JsonProperty("imageUrl", NullValueHandling = NullValueHandling.Ignore)] string ImageUrl,
-        [property: JsonProperty("descriptors", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<Descriptor> Descriptors
+        [property: JsonPropertyName("system")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string System,
+        [property: JsonPropertyName("imageUrl")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ImageUrl,
+        [property: JsonPropertyName("descriptors")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<Descriptor> Descriptors
     );
 
     public record Descriptor(
-        [property: JsonProperty("imageUrl", NullValueHandling = NullValueHandling.Ignore)] object ImageUrl,
-        [property: JsonProperty("displayName", NullValueHandling = NullValueHandling.Ignore)] string DisplayName
+        [property: JsonPropertyName("imageUrl")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object ImageUrl,
+        [property: JsonPropertyName("displayName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string DisplayName
     );
 
     public record Game(
-        [property: JsonProperty("spaceId", NullValueHandling = NullValueHandling.Ignore)] string SpaceId,
-        [property: JsonProperty("installmentSpaceId", NullValueHandling = NullValueHandling.Ignore)] string InstallmentSpaceId,
-        [property: JsonProperty("displayName", NullValueHandling = NullValueHandling.Ignore)] string DisplayName,
-        [property: JsonProperty("displayDescription", NullValueHandling = NullValueHandling.Ignore)] string DisplayDescription,
-        [property: JsonProperty("platforms", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<Platform> Platforms,
-        [property: JsonProperty("siblingGames", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<SiblingGame> SiblingGames,
-        [property: JsonProperty("installmentDefault", NullValueHandling = NullValueHandling.Ignore)] bool? InstallmentDefault,
-        [property: JsonProperty("ageRating", NullValueHandling = NullValueHandling.Ignore)] AgeRatingGame AgeRating,
-        [property: JsonProperty("releaseAt", NullValueHandling = NullValueHandling.Ignore)] DateTime? ReleaseAt,
-        [property: JsonProperty("releaseStatusDisplayName", NullValueHandling = NullValueHandling.Ignore)] string ReleaseStatusDisplayName,
-        [property: JsonProperty("imageUrls", NullValueHandling = NullValueHandling.Ignore)] ImageUrls ImageUrls,
-        [property: JsonProperty("linkUrls", NullValueHandling = NullValueHandling.Ignore)] LinkUrls LinkUrls
+        [property: JsonPropertyName("spaceId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SpaceId,
+        [property: JsonPropertyName("installmentSpaceId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string InstallmentSpaceId,
+        [property: JsonPropertyName("displayName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string DisplayName,
+        [property: JsonPropertyName("displayDescription")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string DisplayDescription,
+        [property: JsonPropertyName("platforms")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<Platform> Platforms,
+        [property: JsonPropertyName("siblingGames")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<SiblingGame> SiblingGames,
+        [property: JsonPropertyName("installmentDefault")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? InstallmentDefault,
+        [property: JsonPropertyName("ageRating")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] AgeRatingGame AgeRating,
+        [property: JsonPropertyName("releaseAt")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? ReleaseAt,
+        [property: JsonPropertyName("releaseStatusDisplayName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ReleaseStatusDisplayName,
+        [property: JsonPropertyName("imageUrls")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ImageUrls ImageUrls,
+        [property: JsonPropertyName("linkUrls")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] LinkUrls LinkUrls
     );
 
     public record ImageUrls(
-        [property: JsonProperty("lowThumbnail", NullValueHandling = NullValueHandling.Ignore)] string LowThumbnail,
-        [property: JsonProperty("highThumbnail", NullValueHandling = NullValueHandling.Ignore)] string HighThumbnail,
-        [property: JsonProperty("background", NullValueHandling = NullValueHandling.Ignore)] string Background,
-        [property: JsonProperty("lowBoxArt", NullValueHandling = NullValueHandling.Ignore)] string LowBoxArt,
-        [property: JsonProperty("highBoxArt", NullValueHandling = NullValueHandling.Ignore)] string HighBoxArt,
-        [property: JsonProperty("gameLogoFlat", NullValueHandling = NullValueHandling.Ignore)] string GameLogoFlat,
-        [property: JsonProperty("gameLogoColor", NullValueHandling = NullValueHandling.Ignore)] string GameLogoColor,
-        [property: JsonProperty("gameAvatar", NullValueHandling = NullValueHandling.Ignore)] string GameAvatar
+        [property: JsonPropertyName("lowThumbnail")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string LowThumbnail,
+        [property: JsonPropertyName("highThumbnail")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string HighThumbnail,
+        [property: JsonPropertyName("background")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Background,
+        [property: JsonPropertyName("lowBoxArt")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string LowBoxArt,
+        [property: JsonPropertyName("highBoxArt")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string HighBoxArt,
+        [property: JsonPropertyName("gameLogoFlat")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string GameLogoFlat,
+        [property: JsonPropertyName("gameLogoColor")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string GameLogoColor,
+        [property: JsonPropertyName("gameAvatar")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string GameAvatar
     );
 
     public record LinkUrls(
-        [property: JsonProperty("facebook", NullValueHandling = NullValueHandling.Ignore)] string Facebook,
-        [property: JsonProperty("twitter", NullValueHandling = NullValueHandling.Ignore)] string Twitter,
-        [property: JsonProperty("instagram", NullValueHandling = NullValueHandling.Ignore)] string Instagram,
-        [property: JsonProperty("reddit", NullValueHandling = NullValueHandling.Ignore)] string Reddit,
-        [property: JsonProperty("website", NullValueHandling = NullValueHandling.Ignore)] string Website
+        [property: JsonPropertyName("facebook")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Facebook,
+        [property: JsonPropertyName("twitter")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Twitter,
+        [property: JsonPropertyName("instagram")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Instagram,
+        [property: JsonPropertyName("reddit")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Reddit,
+        [property: JsonPropertyName("website")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Website
     );
 
     public record Platform(
-        [property: JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)] string Type,
-        [property: JsonProperty("displayName", NullValueHandling = NullValueHandling.Ignore)] string DisplayName,
-        [property: JsonProperty("applicationId", NullValueHandling = NullValueHandling.Ignore)] string ApplicationId
+        [property: JsonPropertyName("type")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Type,
+        [property: JsonPropertyName("displayName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string DisplayName,
+        [property: JsonPropertyName("applicationId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ApplicationId
     );
 
     public record CatalogRoot(
-        [property: JsonProperty("games", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<Game> Games
+        [property: JsonPropertyName("games")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<Game> Games
     );
 
     public record SiblingGame(
-        [property: JsonProperty("spaceId", NullValueHandling = NullValueHandling.Ignore)] string SpaceId,
-        [property: JsonProperty("platforms", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<Platform> Platforms
+        [property: JsonPropertyName("spaceId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SpaceId,
+        [property: JsonPropertyName("platforms")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<Platform> Platforms
     );
     #endregion
     #region Requests
     public class Request
     {
-        [JsonProperty("indexName", NullValueHandling = NullValueHandling.Ignore)]
-
+        [JsonInclude]
+        [JsonPropertyName("indexName")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string IndexName;
 
-
-        [JsonProperty("params", NullValueHandling = NullValueHandling.Ignore)]
+        [JsonInclude]
+        [JsonPropertyName("params")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string Params;
     }
 
     public record RequestRoot(
-        [property: JsonProperty("requests", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<Request> Requests
+        [property: JsonPropertyName("requests")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<Request> Requests
     );
     #endregion
     #region Spaces
     public record V1Spaces(
-        [property: JsonProperty("spaceId", NullValueHandling = NullValueHandling.Ignore)] string SpaceId,
-        [property: JsonProperty("spaceType", NullValueHandling = NullValueHandling.Ignore)] string SpaceType,
-        [property: JsonProperty("spaceName", NullValueHandling = NullValueHandling.Ignore)] string SpaceName,
-        [property: JsonProperty("parentSpaceId", NullValueHandling = NullValueHandling.Ignore)] string ParentSpaceId,
-        [property: JsonProperty("parentSpaceName", NullValueHandling = NullValueHandling.Ignore)] string ParentSpaceName,
-        [property: JsonProperty("releaseType", NullValueHandling = NullValueHandling.Ignore)] string ReleaseType,
-        [property: JsonProperty("platformType", NullValueHandling = NullValueHandling.Ignore)] string PlatformType,
-        [property: JsonProperty("dateCreated", NullValueHandling = NullValueHandling.Ignore)] DateTime DateCreated,
-        [property: JsonProperty("dateLastModified", NullValueHandling = NullValueHandling.Ignore)] DateTime DateLastModified,
-        [property: JsonProperty("tags", NullValueHandling = NullValueHandling.Ignore)] object Tags
+        [property: JsonPropertyName("spaceId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SpaceId,
+        [property: JsonPropertyName("spaceType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SpaceType,
+        [property: JsonPropertyName("spaceName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SpaceName,
+        [property: JsonPropertyName("parentSpaceId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ParentSpaceId,
+        [property: JsonPropertyName("parentSpaceName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ParentSpaceName,
+        [property: JsonPropertyName("releaseType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ReleaseType,
+        [property: JsonPropertyName("platformType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string PlatformType,
+        [property: JsonPropertyName("dateCreated")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime DateCreated,
+        [property: JsonPropertyName("dateLastModified")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime DateLastModified,
+        [property: JsonPropertyName("tags")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object Tags
     );
     #endregion
     #region Betas
     public record BetaPhase(
-    [property: JsonProperty("BetaPhaseId", NullValueHandling = NullValueHandling.Ignore)] int BetaPhaseId,
-    [property: JsonProperty("PhaseType", NullValueHandling = NullValueHandling.Ignore)] int PhaseType,
-    [property: JsonProperty("Name", NullValueHandling = NullValueHandling.Ignore)] string Name,
-    [property: JsonProperty("Tags", NullValueHandling = NullValueHandling.Ignore)] string Tags,
-    [property: JsonProperty("Active", NullValueHandling = NullValueHandling.Ignore)] bool Active,
-    [property: JsonProperty("SystemFields", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<SystemField> SystemFields,
-    [property: JsonProperty("PlayerGroups", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<PlayerGroup> PlayerGroups,
-    [property: JsonProperty("WebSiteUrl", NullValueHandling = NullValueHandling.Ignore)] string WebSiteUrl,
-    [property: JsonProperty("ThumbnailUrl", NullValueHandling = NullValueHandling.Ignore)] string ThumbnailUrl,
-    [property: JsonProperty("StartDate", NullValueHandling = NullValueHandling.Ignore)] DateTime? StartDate,
-    [property: JsonProperty("EndDate", NullValueHandling = NullValueHandling.Ignore)] DateTime? EndDate
+    [property: JsonPropertyName("BetaPhaseId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int BetaPhaseId,
+    [property: JsonPropertyName("PhaseType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int PhaseType,
+    [property: JsonPropertyName("Name")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Name,
+    [property: JsonPropertyName("Tags")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Tags,
+    [property: JsonPropertyName("Active")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool Active,
+    [property: JsonPropertyName("SystemFields")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<SystemField> SystemFields,
+    [property: JsonPropertyName("PlayerGroups")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<PlayerGroup> PlayerGroups,
+    [property: JsonPropertyName("WebSiteUrl")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string WebSiteUrl,
+    [property: JsonPropertyName("ThumbnailUrl")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ThumbnailUrl,
+    [property: JsonPropertyName("StartDate")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? StartDate,
+    [property: JsonPropertyName("EndDate")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? EndDate
 );
 
     public record PlayerGroup(
-        [property: JsonProperty("PlayerGroupId", NullValueHandling = NullValueHandling.Ignore)] int PlayerGroupId,
-        [property: JsonProperty("Name", NullValueHandling = NullValueHandling.Ignore)] string Name,
-        [property: JsonProperty("Tags", NullValueHandling = NullValueHandling.Ignore)] string Tags,
-        [property: JsonProperty("PlatformId", NullValueHandling = NullValueHandling.Ignore)] int PlatformId,
-        [property: JsonProperty("DistributionMode", NullValueHandling = NullValueHandling.Ignore)] int DistributionMode,
-        [property: JsonProperty("AttributionDate", NullValueHandling = NullValueHandling.Ignore)] DateTime? AttributionDate
+        [property: JsonPropertyName("PlayerGroupId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int PlayerGroupId,
+        [property: JsonPropertyName("Name")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Name,
+        [property: JsonPropertyName("Tags")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Tags,
+        [property: JsonPropertyName("PlatformId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int PlatformId,
+        [property: JsonPropertyName("DistributionMode")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int DistributionMode,
+        [property: JsonPropertyName("AttributionDate")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? AttributionDate
     );
 
     public record BetasRoot(
-        [property: JsonProperty("Code", NullValueHandling = NullValueHandling.Ignore)] string Code,
-        [property: JsonProperty("Name", NullValueHandling = NullValueHandling.Ignore)] string Name,
-        [property: JsonProperty("IntegrationType", NullValueHandling = NullValueHandling.Ignore)] int IntegrationType,
-        [property: JsonProperty("AllowC2S", NullValueHandling = NullValueHandling.Ignore)] bool AllowC2S,
-        [property: JsonProperty("SystemFields", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<SystemField> SystemFields,
-        [property: JsonProperty("BetaPhases", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<BetaPhase> BetaPhases,
-        [property: JsonProperty("Platforms", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<int> Platforms
+        [property: JsonPropertyName("Code")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Code,
+        [property: JsonPropertyName("Name")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Name,
+        [property: JsonPropertyName("IntegrationType")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int IntegrationType,
+        [property: JsonPropertyName("AllowC2S")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool AllowC2S,
+        [property: JsonPropertyName("SystemFields")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<SystemField> SystemFields,
+        [property: JsonPropertyName("BetaPhases")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<BetaPhase> BetaPhases,
+        [property: JsonPropertyName("Platforms")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<int> Platforms
     );
 
     public record SystemField(
-        [property: JsonProperty("SystemFieldId", NullValueHandling = NullValueHandling.Ignore)] int SystemFieldId,
-        [property: JsonProperty("FieldName", NullValueHandling = NullValueHandling.Ignore)] string FieldName,
-        [property: JsonProperty("FieldValue", NullValueHandling = NullValueHandling.Ignore)] string FieldValue,
-        [property: JsonProperty("FieldDefaultValue", NullValueHandling = NullValueHandling.Ignore)] string FieldDefaultValue,
-        [property: JsonProperty("UsedForPlayerRegistration", NullValueHandling = NullValueHandling.Ignore)] bool UsedForPlayerRegistration,
-        [property: JsonProperty("Description", NullValueHandling = NullValueHandling.Ignore)] string Description,
-        [property: JsonProperty("OrderNumber", NullValueHandling = NullValueHandling.Ignore)] int? OrderNumber,
-        [property: JsonProperty("IsMandatory", NullValueHandling = NullValueHandling.Ignore)] bool IsMandatory
+        [property: JsonPropertyName("SystemFieldId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int SystemFieldId,
+        [property: JsonPropertyName("FieldName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string FieldName,
+        [property: JsonPropertyName("FieldValue")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string FieldValue,
+        [property: JsonPropertyName("FieldDefaultValue")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string FieldDefaultValue,
+        [property: JsonPropertyName("UsedForPlayerRegistration")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool UsedForPlayerRegistration,
+        [property: JsonPropertyName("Description")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string Description,
+        [property: JsonPropertyName("OrderNumber")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? OrderNumber,
+        [property: JsonPropertyName("IsMandatory")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool IsMandatory
     );
     #endregion
     #region BetasProfile
     public record PlayerSystemField(
-    [property: JsonProperty("FieldName", NullValueHandling = NullValueHandling.Ignore)] string FieldName,
-    [property: JsonProperty("FieldValue", NullValueHandling = NullValueHandling.Ignore)] string FieldValue
+    [property: JsonPropertyName("FieldName")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string FieldName,
+    [property: JsonPropertyName("FieldValue")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string FieldValue
 );
 
     public record BetasProfileRoot(
-        [property: JsonProperty("BetaPhaseId", NullValueHandling = NullValueHandling.Ignore)] int BetaPhaseId,
-        [property: JsonProperty("PlayerGroupId", NullValueHandling = NullValueHandling.Ignore)] int? PlayerGroupId,
-        [property: JsonProperty("PlatformId", NullValueHandling = NullValueHandling.Ignore)] int PlatformId,
-        [property: JsonProperty("IsApproved", NullValueHandling = NullValueHandling.Ignore)] bool IsApproved,
-        [property: JsonProperty("IsBanned", NullValueHandling = NullValueHandling.Ignore)] bool IsBanned,
-        [property: JsonProperty("DateRegistered", NullValueHandling = NullValueHandling.Ignore)] DateTime DateRegistered,
-        [property: JsonProperty("DateApprovedAction", NullValueHandling = NullValueHandling.Ignore)] DateTime? DateApprovedAction,
-        [property: JsonProperty("AccessCode", NullValueHandling = NullValueHandling.Ignore)] object AccessCode,
-        [property: JsonProperty("PlayerSourceIds", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<int> PlayerSourceIds,
-        [property: JsonProperty("CountryCode", NullValueHandling = NullValueHandling.Ignore)] string CountryCode,
-        [property: JsonProperty("PlayerKey", NullValueHandling = NullValueHandling.Ignore)] object PlayerKey,
-        [property: JsonProperty("PlayerSystemFields", NullValueHandling = NullValueHandling.Ignore)] IReadOnlyList<PlayerSystemField> PlayerSystemFields
+        [property: JsonPropertyName("BetaPhaseId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int BetaPhaseId,
+        [property: JsonPropertyName("PlayerGroupId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? PlayerGroupId,
+        [property: JsonPropertyName("PlatformId")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int PlatformId,
+        [property: JsonPropertyName("IsApproved")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool IsApproved,
+        [property: JsonPropertyName("IsBanned")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool IsBanned,
+        [property: JsonPropertyName("DateRegistered")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime DateRegistered,
+        [property: JsonPropertyName("DateApprovedAction")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTime? DateApprovedAction,
+        [property: JsonPropertyName("AccessCode")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object AccessCode,
+        [property: JsonPropertyName("PlayerSourceIds")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<int> PlayerSourceIds,
+        [property: JsonPropertyName("CountryCode")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string CountryCode,
+        [property: JsonPropertyName("PlayerKey")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object PlayerKey,
+        [property: JsonPropertyName("PlayerSystemFields")][property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<PlayerSystemField> PlayerSystemFields
     );
     #endregion
 
     public class RemMe
     {
-        [JsonProperty("rememberMe", NullValueHandling = NullValueHandling.Ignore)]
+        [JsonInclude]
+        [JsonPropertyName("rememberMe")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public bool RememberMe;
 
-        [JsonProperty("trustedDevice", NullValueHandling = NullValueHandling.Ignore)]
+        [JsonInclude]
+        [JsonPropertyName("trustedDevice")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public trustedDevice TrustedDevice;
 
         public class trustedDevice
         {
-            [JsonProperty("friendlyName", NullValueHandling = NullValueHandling.Ignore)]
+            [JsonInclude]
+            [JsonPropertyName("friendlyName")]
+            [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
             public string FriendlyName;
 
-            [JsonProperty("id", NullValueHandling = NullValueHandling.Ignore)]
+            [JsonInclude]
+            [JsonPropertyName("id")]
+            [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
             public string Id;
         }
     }

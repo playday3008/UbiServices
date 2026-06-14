@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Public
@@ -12,7 +12,7 @@ namespace UbiServices.Public
             /// </summary>
             /// <param name="ApplicationId">Ubi-AppId</param>
             /// <returns>JObject or Null</returns>
-            public static JObject? GetApplicationParameters(string ApplicationId)
+            public static JsonNode? GetApplicationParameters(string ApplicationId)
             {
                 if (!Validations.IdValidation(ApplicationId))
                     return null;

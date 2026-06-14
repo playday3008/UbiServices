@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Public
@@ -14,7 +14,7 @@ namespace UbiServices.Public
             /// <param name="AuthTicket"></param>
             /// <param name="LocaleCode"></param>
             /// <returns>JObject or Null</returns>
-            public static JObject? GetSpaceAllItems(string SpaceId, string AuthTicket, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
+            public static JsonNode? GetSpaceAllItems(string SpaceId, string AuthTicket, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
             {
                 if (!Validations.IdValidation(SpaceId))
                     return null;

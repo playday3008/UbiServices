@@ -2,7 +2,8 @@
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Public
@@ -17,7 +18,7 @@ namespace UbiServices.Public
         /// <param name="token">UbiV1 Token</param>
         /// <param name="sessionId">Session Id</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? GetTrustedDevices(string token, string sessionId)
+        public static JsonNode? GetTrustedDevices(string token, string sessionId)
         {
             var client = new RestClient(URL_Devices);
             var request = new RestRequest();
@@ -37,7 +38,7 @@ namespace UbiServices.Public
         /// <param name="deviceId">Device Id</param>
         /// <param name="DeviceName">New Device Name</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? UpdateTrustedDevices(string token, string sessionId, string deviceId, string DeviceName)
+        public static JsonNode? UpdateTrustedDevices(string token, string sessionId, string deviceId, string DeviceName)
         {
             var client = new RestClient(URL_Devices + $"/{deviceId}");
             var request = new RestRequest();
@@ -49,7 +50,7 @@ namespace UbiServices.Public
             {
                 friendlyName = DeviceName
             };
-            request.AddJsonBody(rem);
+            request.AddBody(JsonSerializer.Serialize(rem), "application/json");
 
             return Rest.Put(client, request);
         }

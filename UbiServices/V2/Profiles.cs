@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Public
@@ -7,7 +7,7 @@ namespace UbiServices.Public
     {
         public static readonly string URL_ProfilesMe = Urls.GetUrl("v2/profiles/me");
 
-        public static JObject? GetIP(string token, string sessionId)
+        public static JsonNode? GetIP(string token, string sessionId)
         {
             var client = new RestClient($"{URL_ProfilesMe}/iplocation");
             var request = new RestRequest();
@@ -19,7 +19,7 @@ namespace UbiServices.Public
             return Rest.Get(client, request);
         }
 
-        public static JObject? GetFromIP(string token, string sessionId, string IP)
+        public static JsonNode? GetFromIP(string token, string sessionId, string IP)
         {
             var client = new RestClient(Urls.GetUrl("v2/iplocation/") + IP);
             var request = new RestRequest();

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Text;
-using Newtonsoft.Json;
+using System.Text.Json;
 using RestSharp;
 using UbiServices.Records;
 
@@ -45,7 +45,7 @@ namespace UbiServices.Public
             {
                 RememberMe = true
             };
-            request.AddBody(JsonConvert.SerializeObject(rem), ContentType.Json);
+            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
 
             return Rest.Post<LoginJson>(client, request);
         }
@@ -70,8 +70,8 @@ namespace UbiServices.Public
             RemMe rem = new()
             {
                 RememberMe = true
-            }; 
-            request.AddBody(JsonConvert.SerializeObject(rem), ContentType.Json);
+            };
+            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
 
             return Rest.Post<LoginJson>(client, request);
         }
@@ -104,7 +104,7 @@ namespace UbiServices.Public
                     Id = trustedId
                 }
             };
-            request.AddBody(JsonConvert.SerializeObject(rem),ContentType.Json);
+            request.AddBody(JsonSerializer.Serialize(rem),ContentType.Json);
 
             return Rest.Post<LoginJson>(client, request);
         }
@@ -128,7 +128,7 @@ namespace UbiServices.Public
             {
                 RememberMe = true
             };
-            request.AddBody(JsonConvert.SerializeObject(rem), ContentType.Json);
+            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
 
             return Rest.Post<LoginJson>(client, request);
         }
@@ -154,7 +154,7 @@ namespace UbiServices.Public
             {
                 RememberMe = true
             };
-            request.AddBody(JsonConvert.SerializeObject(rem), ContentType.Json);
+            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
 
             return Rest.Post<LoginJson>(client, request);
         }
@@ -180,7 +180,7 @@ namespace UbiServices.Public
             {
                 RememberMe = true
             };
-            request.AddJsonBody(rem); request.AddBody(JsonConvert.SerializeObject(rem), ContentType.Json);
+            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
 
             return Rest.Post<LoginJson>(client, request);
         }
@@ -200,7 +200,7 @@ namespace UbiServices.Public
             {
                 RememberMe = true
             };
-            request.AddBody(JsonConvert.SerializeObject(rem), ContentType.Json);
+            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
 
             return Rest.Post<LoginJson>(client, request);
         }

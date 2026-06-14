@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Public
@@ -7,7 +7,7 @@ namespace UbiServices.Public
     {
         public static readonly string URL_Policies = Urls.GetUrl("v3/policies/");
 
-        public static JObject? GetPolicies(string userCountry, string userLocale)
+        public static JsonNode? GetPolicies(string userCountry, string userLocale)
         {
             var client = new RestClient($"{URL_Profiles}{userCountry}?languageCode={userLocale}&contentFormat=plain");
             var request = new RestRequest();

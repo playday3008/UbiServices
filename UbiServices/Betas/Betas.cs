@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using Newtonsoft.Json.Linq;
+using System.Text.Json.Nodes;
 using RestSharp;
 using UbiServices.Public;
 using UbiServices.Records;
@@ -51,7 +51,7 @@ namespace UbiServices
         /// <param name="AuthTicket">Ubi Token</param>
         /// <param name="BetaCode">Beta Code</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? GetBetasByCode(string AuthTicket, string BetaCode)
+        public static JsonNode? GetBetasByCode(string AuthTicket, string BetaCode)
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}";
 
@@ -70,7 +70,7 @@ namespace UbiServices
         /// <param name="AuthTicket">Ubi Token</param>
         /// <param name="BetaCode">Beta Code</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? GetBetasPhases(string AuthTicket, string BetaCode)
+        public static JsonNode? GetBetasPhases(string AuthTicket, string BetaCode)
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases";
 
@@ -90,7 +90,7 @@ namespace UbiServices
         /// <param name="BetaCode">Beta Code</param>
         /// <param name="PhaseId">Phase Id</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? GetBetasPhase(string AuthTicket, string BetaCode, string PhaseId)
+        public static JsonNode? GetBetasPhase(string AuthTicket, string BetaCode, string PhaseId)
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}";
 
@@ -110,7 +110,7 @@ namespace UbiServices
         /// <param name="BetaCode">Beta Code</param>
         /// <param name="PhaseId">Phase Id</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? GetBetasPhasePlayergroups(string AuthTicket, string BetaCode, string PhaseId)
+        public static JsonNode? GetBetasPhasePlayergroups(string AuthTicket, string BetaCode, string PhaseId)
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/playergroups";
 
@@ -131,7 +131,7 @@ namespace UbiServices
         /// <param name="PhaseId">Phase Id</param>
         /// <param name="PlayerGroupId">Group Id</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? GetBetasPhasePlayergroup(string AuthTicket, string BetaCode, string PhaseId, string PlayerGroupId)
+        public static JsonNode? GetBetasPhasePlayergroup(string AuthTicket, string BetaCode, string PhaseId, string PlayerGroupId)
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/playergroups/{PlayerGroupId}";
 
@@ -155,7 +155,7 @@ namespace UbiServices
         /// <param name="bodyJson">-</param>
         /// <param name="Method">PUT or POST</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? JoinToBeta(string AuthTicket, string BetaCode, string PhaseId, string ProfileId, string PlatfromId, string bodyJson, string Method = "POST")
+        public static JsonNode? JoinToBeta(string AuthTicket, string BetaCode, string PhaseId, string ProfileId, string PlatfromId, string bodyJson, string Method = "POST")
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}?platformId={PlatfromId}";
 
@@ -190,7 +190,7 @@ namespace UbiServices
         /// <param name="bodyJson">-</param>
         /// <param name="Method">PUT or POST</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? JoinToBetaGroup(string AuthTicket, string BetaCode, string PhaseId, string PlayerGroupId, string ProfileId, string PlatfromId, string bodyJson, string Method = "POST")
+        public static JsonNode? JoinToBetaGroup(string AuthTicket, string BetaCode, string PhaseId, string PlayerGroupId, string ProfileId, string PlatfromId, string bodyJson, string Method = "POST")
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}/playergroups/{PlayerGroupId}?platformId={PlatfromId}";
 
@@ -223,7 +223,7 @@ namespace UbiServices
         /// <param name="PlatfromId">Platform Id (usually 1)</param>
         /// <param name="FriendsId">Friend Id</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? PostFriendInviteToBeta(string AuthTicket, string BetaCode, string PhaseId, string ProfileId, string PlatfromId, string FriendsId)
+        public static JsonNode? PostFriendInviteToBeta(string AuthTicket, string BetaCode, string PhaseId, string ProfileId, string PlatfromId, string FriendsId)
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}/friends?platformId={PlatfromId}";
 
@@ -249,7 +249,7 @@ namespace UbiServices
         /// <param name="PlatfromId">Platform Id (usually 1)</param>
         /// <param name="FriendsId">Friend Id</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? PostFriendInviteToBeta(string AuthTicket, string BetaCode, string PhaseId, string PlayerGroupId, string ProfileId, string PlatfromId, string FriendsId)
+        public static JsonNode? PostFriendInviteToBeta(string AuthTicket, string BetaCode, string PhaseId, string PlayerGroupId, string ProfileId, string PlatfromId, string FriendsId)
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}/playergroups/{PlayerGroupId}/friends?platformId={PlatfromId}";
 
@@ -276,7 +276,7 @@ namespace UbiServices
         /// <param name="newPlatform">Platform Id</param>
         /// <param name="Method">PUT or POST</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? UpdatePlatform(string AuthTicket, string ProfileId, string BetaCode, string PhaseId, string PlayerGroupId, string oldPlatform, string newPlatform, string Method = "PUT")
+        public static JsonNode? UpdatePlatform(string AuthTicket, string ProfileId, string BetaCode, string PhaseId, string PlayerGroupId, string oldPlatform, string newPlatform, string Method = "PUT")
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}";
 

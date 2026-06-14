@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Public
@@ -13,7 +13,7 @@ namespace UbiServices.Public
             /// <param name="SpaceId">Space Id</param>
             /// <param name="ParameterGroup">Filter by ParameterGroup</param>
             /// <returns>JObject or Null</returns>
-            public static JObject? GetSpaceParameters(string SpaceId, string ParameterGroup = "")
+            public static JsonNode? GetSpaceParameters(string SpaceId, string ParameterGroup = "")
             {
                 if (!Validations.IdValidation(SpaceId))
                     return null;

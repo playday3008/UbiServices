@@ -1,6 +1,6 @@
 ﻿using System;
 using System.IO;
-using Newtonsoft.Json;
+using System.Text.Json;
 
 namespace UbiServices
 {
@@ -19,12 +19,12 @@ namespace UbiServices
             ToWrite += $"\nHelpLink: {ex.HelpLink}"; 
             try
             {
-                ToWrite += $"\nTargetSite: {JsonConvert.SerializeObject(ex.TargetSite)}";
-                ToWrite += $"\nData: {JsonConvert.SerializeObject(ex.Data)}";
+                ToWrite += $"\nTargetSite: {JsonSerializer.Serialize(ex.TargetSite)}";
+                ToWrite += $"\nData: {JsonSerializer.Serialize(ex.Data)}";
             }
             catch
             {
-                ToWrite += $"\nData: {JsonConvert.SerializeObject(ex.Data)}";
+                ToWrite += $"\nData: {JsonSerializer.Serialize(ex.Data)}";
             }
             File.AppendAllText("UbiServices_Ex.txt", ToWrite);
         }

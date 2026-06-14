@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Public
@@ -7,7 +7,7 @@ namespace UbiServices.Public
     {
         public partial class Spaces
         {
-            public static JObject? GetGames(string ticket)
+            public static JsonNode? GetGames(string ticket)
             {
                 string URL = $"{URL_V1Spaces}/global/ubiconnect/games/api";
                 var client = new RestClient(URL);

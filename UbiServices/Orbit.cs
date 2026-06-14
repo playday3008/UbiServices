@@ -1,5 +1,5 @@
 ﻿using System;
-using Newtonsoft.Json;
+using System.Text.Json;
 using RestSharp;
 
 namespace UbiServices
@@ -12,7 +12,7 @@ namespace UbiServices
             var client = new RestClient(URL);
             var request = new RestRequest();
             RestResponse response = client.GetAsync(request).Result;
-            Debug.WriteDebug(JsonConvert.SerializeObject(response));
+            Debug.WriteDebug(JsonSerializer.Serialize(response));
             if (response.Content != null)
             {
                 return response.Content;
@@ -26,7 +26,7 @@ namespace UbiServices
             var client = new RestClient(URL);
             var request = new RestRequest();
             RestResponse response = client.GetAsync(request).Result;
-            Debug.WriteDebug(JsonConvert.SerializeObject(response));
+            Debug.WriteDebug(JsonSerializer.Serialize(response));
             if (response.Content != null)
             {
                 Console.WriteLine(response.StatusCode);
@@ -41,7 +41,7 @@ namespace UbiServices
             var client = new RestClient(URL);
             var request = new RestRequest();
             RestResponse response = client.GetAsync(request).Result;
-            Debug.WriteDebug(JsonConvert.SerializeObject(response));
+            Debug.WriteDebug(JsonSerializer.Serialize(response));
             if (response.Content != null)
             {
                 return response.Content;
@@ -55,7 +55,7 @@ namespace UbiServices
             var client = new RestClient(URL);
             var request = new RestRequest();
             RestResponse response = client.GetAsync(request).Result;
-            Debug.WriteDebug(JsonConvert.SerializeObject(response));
+            Debug.WriteDebug(JsonSerializer.Serialize(response));
             if (response.Content != null)
             {
                 return response.Content;
@@ -69,7 +69,7 @@ namespace UbiServices
             var client = new RestClient(URL);
             var request = new RestRequest();
             RestResponse response = client.GetAsync(request).Result;
-            Debug.WriteDebug(JsonConvert.SerializeObject(response));
+            Debug.WriteDebug(JsonSerializer.Serialize(response));
             if (response.RawBytes != null)
             {
                 return response.RawBytes;

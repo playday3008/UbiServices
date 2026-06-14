@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Newtonsoft.Json.Linq;
+using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Store
@@ -16,7 +16,7 @@ namespace UbiServices.Store
         /// <param name="IsPC">Ubisoft or UplayPC</param>
         /// <param name="prodversion">Prod(Shop) Version</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? GetStoreFrontByProducts(Enums.CountryCode countrycode, List<string> products, List<string> expands, bool IsPC = true, Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10)
+        public static JsonNode? GetStoreFrontByProducts(Enums.CountryCode countrycode, List<string> products, List<string> expands, bool IsPC = true, Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10)
         {
             string store = "";
             if (IsPC)
@@ -63,7 +63,7 @@ namespace UbiServices.Store
 
 
 
-        public static JObject? GetUbisoftPlus()
+        public static JsonNode? GetUbisoftPlus()
         {
             string URL = $"https://public-ubiservices.ubi.com/v1/applications/global/webservices/ubisoftplus/vault/products?storefront=ie";
             var client = new RestClient(URL);

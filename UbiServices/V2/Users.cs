@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System.Text.Json.Nodes;
 using RestSharp;
 using UbiServices.Records;
 
@@ -27,7 +27,7 @@ namespace UbiServices.Public
         }
 
 
-        public static JObject? GetCommunicationPreferences(string token, string sessionId)
+        public static JsonNode? GetCommunicationPreferences(string token, string sessionId)
         {
             var client = new RestClient($"{URL_UsersMe}/communicationPreferences");
             var request = new RestRequest();
@@ -39,7 +39,7 @@ namespace UbiServices.Public
             return Rest.Get(client, request);
         }
 
-        public static JObject? ConnectSteam(string steamtoken, string uplaytoken, string sessionId, string userId)
+        public static JsonNode? ConnectSteam(string steamtoken, string uplaytoken, string sessionId, string userId)
         {
             var client = new RestClient($"{URL_UsersMe}/{userId}/profiles");
             var request = new RestRequest();

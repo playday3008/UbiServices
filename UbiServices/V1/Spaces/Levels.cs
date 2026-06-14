@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Newtonsoft.Json.Linq;
+using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices.Public
@@ -9,7 +9,7 @@ namespace UbiServices.Public
     {
         public partial class Spaces
         {
-            public static JObject? GetLevel(string ticket, string level)
+            public static JsonNode? GetLevel(string ticket, string level)
             {
                 string URL = $"{URL_V1Spaces}/global/ubiconnect/economy/api/metaprogression?levels={level}";
                 var client = new RestClient(URL);
@@ -21,7 +21,7 @@ namespace UbiServices.Public
                 return Rest.Get(client, request);
             }
 
-            public static JObject? GetLevels(string ticket, List<string> levels)
+            public static JsonNode? GetLevels(string ticket, List<string> levels)
             {
                 string jointed = "";
                 if (levels.Count == 1)

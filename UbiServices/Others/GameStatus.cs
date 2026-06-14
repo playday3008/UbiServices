@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System.Text.Json.Nodes;
 using RestSharp;
 using System;
 using System.Collections.Generic;
@@ -10,7 +10,7 @@ namespace UbiServices.Others
 {
     public class GameStatus
     {
-        public static JObject? GetGameStatus(string AppId)
+        public static JsonNode? GetGameStatus(string AppId)
         {
             string URL = $"https://game-status-api.ubisoft.com/v1/instances?appIds={AppId}";
             var client = new RestClient(URL);

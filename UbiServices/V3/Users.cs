@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using RestSharp;
 using UbiServices.Records;
 
@@ -37,7 +37,7 @@ namespace UbiServices.Public
         /// <param name="UserId">User Id</param>
         /// <param name="fields">Fields Filter</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? GetUsersMeById(string token, string sessionId, string UserId, List<string> fields)
+        public static JsonNode? GetUsersMeById(string token, string sessionId, string UserId, List<string> fields)
         {
             string URL = $"{URL_Users}{UserId}";
 
@@ -62,7 +62,7 @@ namespace UbiServices.Public
             return Rest.Get(client, request);
         }
 
-        public static JObject? GetRoamingProfiles(string token, string sessionId, string spaceId)
+        public static JsonNode? GetRoamingProfiles(string token, string sessionId, string spaceId)
         {
             var client = new RestClient($"{URL_Users}me/roamingProfiles?spaceIds={spaceId}");
             var request = new RestRequest();
@@ -74,7 +74,7 @@ namespace UbiServices.Public
             return Rest.Get(client, request);
         }
 
-        public static JObject? ResetPassword(string token, string sessionId, string EmailAddress)
+        public static JsonNode? ResetPassword(string token, string sessionId, string EmailAddress)
         {
             var client = new RestClient($"{URL_Users}startResetPassword");
             var request = new RestRequest();
@@ -84,7 +84,7 @@ namespace UbiServices.Public
             request.AddHeader("Ubi-SessionId", sessionId);
             request.AddHeader("Ubi-RequestedPlatformType", "uplay");
 
-            request.AddBody(JsonConvert.SerializeObject(new
+            request.AddBody(JsonSerializer.Serialize(new
             {
                 email = EmailAddress
             }));
@@ -102,7 +102,7 @@ namespace UbiServices.Public
         /// <param name="PreferredLanguage"></param>
         /// <param name="LegalOptinsKey"></param>
         /// <returns></returns>
-        public static JObject? CreateAccount(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
+        public static JsonNode? CreateAccount(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
         {
             var client = new RestClient($"{URL_Users}validateCreation");
             var request = new RestRequest();
@@ -110,7 +110,7 @@ namespace UbiServices.Public
             request.AddHeader("Ubi-AppId", AppID);
             request.AddHeader("Ubi-RequestedPlatformType", "uplay");
 
-            request.AddBody(JsonConvert.SerializeObject(new
+            request.AddBody(JsonSerializer.Serialize(new
             {
                 email = EmailAddress,
                 password = Password,
@@ -123,7 +123,7 @@ namespace UbiServices.Public
             return Rest.Post(client, request);
         }
 
-        public static JObject? ActivateAccount(string EmailAddress, string ActivationKey)
+        public static JsonNode? ActivateAccount(string EmailAddress, string ActivationKey)
         {
             var client = new RestClient($"{URL_Users}completeActivation");
             var request = new RestRequest();
@@ -131,7 +131,7 @@ namespace UbiServices.Public
             request.AddHeader("Ubi-AppId", AppID);
             request.AddHeader("Ubi-RequestedPlatformType", "uplay");
 
-            request.AddBody(JsonConvert.SerializeObject(new
+            request.AddBody(JsonSerializer.Serialize(new
             {
                 email = EmailAddress,
                 activationKey = ActivationKey
@@ -139,7 +139,7 @@ namespace UbiServices.Public
             return Rest.Post(client, request);
         }
 
-        public static JObject? CreateAccountAfterValidated(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
+        public static JsonNode? CreateAccountAfterValidated(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
         {
             var client = new RestClient(URL_Users.Remove(URL_Users.Length - 1));
             var request = new RestRequest();
@@ -147,7 +147,7 @@ namespace UbiServices.Public
             request.AddHeader("Ubi-AppId", AppID);
             request.AddHeader("Ubi-RequestedPlatformType", "uplay");
 
-            request.AddBody(JsonConvert.SerializeObject(new
+            request.AddBody(JsonSerializer.Serialize(new
             {
                 email = EmailAddress,
                 password = Password,
@@ -160,7 +160,7 @@ namespace UbiServices.Public
             return Rest.Post(client, request);
         }
 
-        public static JObject? GetProfiles(string token, string sessionId, string UserId)
+        public static JsonNode? GetProfiles(string token, string sessionId, string UserId)
         {
             var client = new RestClient($"{URL_Users}{UserId}/profiles");
             var request = new RestRequest();
@@ -172,7 +172,7 @@ namespace UbiServices.Public
             return Rest.Get(client, request);
         }
 
-        public static JObject? GetInitialProfiles(string token, string sessionId, string UserId)
+        public static JsonNode? GetInitialProfiles(string token, string sessionId, string UserId)
         {
             var client = new RestClient($"{URL_Users}{UserId}/initialProfiles");
             var request = new RestRequest();

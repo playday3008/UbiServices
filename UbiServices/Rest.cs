@@ -1,25 +1,25 @@
-﻿using System;
+using System;
 using System.Net;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using RestSharp;
 
 namespace UbiServices
 {
     internal class Rest
     {
-        #region JObject
-        public static JObject? Put(RestClient client, RestRequest request)
+        #region JsonNode
+        public static JsonNode? Put(RestClient client, RestRequest request)
         {
             try
             {
-                Debug.WriteDebug(JsonConvert.SerializeObject(request));
+                Debug.WriteDebug(JsonSerializer.Serialize(request));
                 RestResponse response = client.PutAsync(request).Result;
-                Debug.WriteDebug(JsonConvert.SerializeObject(response));
+                Debug.WriteDebug(JsonSerializer.Serialize(response));
                 if (response.Content != null)
                 {
                     Console.WriteLine(response.StatusCode);
-                    return JObject.Parse(response.Content);
+                    return JsonNode.Parse(response.Content);
                 }
                 return null;
             }
@@ -31,17 +31,17 @@ namespace UbiServices
             }
         }
 
-        public static JObject? Post(RestClient client, RestRequest request)
+        public static JsonNode? Post(RestClient client, RestRequest request)
         {
             try
             {
-                Debug.WriteDebug(JsonConvert.SerializeObject(request));
+                Debug.WriteDebug(JsonSerializer.Serialize(request));
                 RestResponse response = client.PostAsync(request).Result;
-                Debug.WriteDebug(JsonConvert.SerializeObject(response));
+                Debug.WriteDebug(JsonSerializer.Serialize(response));
                 if (response.Content != null)
                 {
                     Console.WriteLine(response.StatusCode);
-                    return JObject.Parse(response.Content);
+                    return JsonNode.Parse(response.Content);
                 }
                 return null;
             }
@@ -53,17 +53,17 @@ namespace UbiServices
             }
         }
 
-        public static JObject? Get(RestClient client, RestRequest request)
+        public static JsonNode? Get(RestClient client, RestRequest request)
         {
             try
             {
-                Debug.WriteDebug(JsonConvert.SerializeObject(request));
+                Debug.WriteDebug(JsonSerializer.Serialize(request));
                 RestResponse response = client.GetAsync(request).Result;
-                Debug.WriteDebug(JsonConvert.SerializeObject(response));
+                Debug.WriteDebug(JsonSerializer.Serialize(response));
                 if (response.Content != null)
                 {
                     Console.WriteLine(response.StatusCode);
-                    return JObject.Parse(response.Content);
+                    return JsonNode.Parse(response.Content);
                 }
                 return null;
             }
@@ -80,13 +80,13 @@ namespace UbiServices
         {
             try
             {
-                Debug.WriteDebug(JsonConvert.SerializeObject(request));
+                Debug.WriteDebug(JsonSerializer.Serialize(request));
                 RestResponse response = client.PutAsync(request).Result;
-                Debug.WriteDebug(JsonConvert.SerializeObject(response));
+                Debug.WriteDebug(JsonSerializer.Serialize(response));
                 if (response.Content != null)
                 {
                     Console.WriteLine(response.StatusCode);
-                    return JsonConvert.DeserializeObject<T>(response.Content);
+                    return JsonSerializer.Deserialize<T>(response.Content);
                 }
                 return null;
             }
@@ -102,13 +102,13 @@ namespace UbiServices
         {
             try
             {
-                Debug.WriteDebug(JsonConvert.SerializeObject(request));
+                Debug.WriteDebug(JsonSerializer.Serialize(request));
                 RestResponse response = client.PostAsync(request).Result;
-                Debug.WriteDebug(JsonConvert.SerializeObject(response));
+                Debug.WriteDebug(JsonSerializer.Serialize(response));
                 if (response.Content != null)
                 {
                     Console.WriteLine(response.StatusCode);
-                    return JsonConvert.DeserializeObject<T>(response.Content);
+                    return JsonSerializer.Deserialize<T>(response.Content);
                 }
                 return null;
             }
@@ -124,13 +124,13 @@ namespace UbiServices
         {
             try
             {
-                Debug.WriteDebug(JsonConvert.SerializeObject(request));
+                Debug.WriteDebug(JsonSerializer.Serialize(request));
                 RestResponse response = client.GetAsync(request).Result;
-                Debug.WriteDebug(JsonConvert.SerializeObject(response));
+                Debug.WriteDebug(JsonSerializer.Serialize(response));
                 if (response.Content != null)
                 {
                     Console.WriteLine(response.StatusCode);
-                    return JsonConvert.DeserializeObject<T>(response.Content);
+                    return JsonSerializer.Deserialize<T>(response.Content);
                 }
                 return null;
             }

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using RestSharp;
 using UbiServices.Records;
 
@@ -14,14 +14,14 @@ namespace UbiServices.Store
         /// </summary>
         /// <param name="requests"></param>
         /// <returns>JObject or Null</returns>
-        public static JObject? PostStoreAlgoliaSearch(List<Request> requests)
+        public static JsonNode? PostStoreAlgoliaSearch(List<Request> requests)
         {
             string URL = $"https://xely3u4lod-dsn.algolia.net/1/indexes/*/queries?x-algolia-agent=Algolia%20for%20JavaScript%20(3.35.1)%3B%20Browser&x-algolia-application-id=XELY3U4LOD&x-algolia-api-key=5638539fd9edb8f2c6b024b49ec375bd";
             var client = new RestClient(URL);
             var request = new RestRequest();
 
             var req = new RequestRoot(requests);
-            request.AddBody(JsonConvert.SerializeObject(req));
+            request.AddBody(JsonSerializer.Serialize(req));
 
             return Rest.Post(client, request);
         }
@@ -32,7 +32,7 @@ namespace UbiServices.Store
         /// <param name="storeType">ie,uk,us</param>
         /// <param name="productIds">List of productIds</param>
         /// <returns>JObject or Null</returns>
-        public static JObject? PostStoreAlgoliaQuery(Enums.CountryCode storeType, List<string> productIds)
+        public static JsonNode? PostStoreAlgoliaQuery(Enums.CountryCode storeType, List<string> productIds)
         {
             string URL = $"https://xely3u4lod-dsn.algolia.net/1/indexes/{storeType.ToString()}_custom_MFE/query?x-algolia-agent=Algolia%20for%20JavaScript%20(4.8.5)%3B%20Browser&x-algolia-application-id=XELY3U4LOD&x-algolia-api-key=5638539fd9edb8f2c6b024b49ec375bd";
             var client = new RestClient(URL);
@@ -52,7 +52,7 @@ namespace UbiServices.Store
             return Rest.Post(client, request);
         }
 
-        public static JObject? GetStoreAlgolia(Enums.LocaleCode locale)
+        public static JsonNode? GetStoreAlgolia(Enums.LocaleCode locale)
         {
             string URL = $"https://avcvysejs1-dsn.algolia.net/1/indexes/products_{locale.ToString()}_default?&query=&hitsPerPage=10000";
             var client = new RestClient(URL);

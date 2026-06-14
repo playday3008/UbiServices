@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace UbiServices
 {
@@ -11,11 +12,11 @@ namespace UbiServices
         public static HttpClient Client { get; } = new HttpClient();
 
         #region JsonNode
-        public static JsonNode? Put(HttpRequestMessage request) => Send(request, HttpMethod.Put);
-        public static JsonNode? Post(HttpRequestMessage request) => Send(request, HttpMethod.Post);
-        public static JsonNode? Get(HttpRequestMessage request) => Send(request, HttpMethod.Get);
+        public static Task<JsonNode?> PutAsync(HttpRequestMessage request) => SendAsync(request, HttpMethod.Put);
+        public static Task<JsonNode?> PostAsync(HttpRequestMessage request) => SendAsync(request, HttpMethod.Post);
+        public static Task<JsonNode?> GetAsync(HttpRequestMessage request) => SendAsync(request, HttpMethod.Get);
 
-        private static JsonNode? Send(HttpRequestMessage request, HttpMethod expectedMethod)
+        private static async Task<JsonNode?> SendAsync(HttpRequestMessage request, HttpMethod expectedMethod)
         {
             if (request.Method != expectedMethod)
                 throw new ArgumentException($"Expected {expectedMethod} but got {request.Method}", nameof(request));
@@ -25,8 +26,8 @@ namespace UbiServices
                 try
                 {
                     Debug.WriteDebug($"{request.Method} {request.RequestUri}");
-                    using var response = Client.SendAsync(request).Result;
-                    var content = response.Content.ReadAsStringAsync().Result;
+                    using var response = await Client.SendAsync(request);
+                    var content = await response.Content.ReadAsStringAsync();
                     Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
                     Console.WriteLine(response.StatusCode);
                     if (string.IsNullOrEmpty(content)) return null;
@@ -42,11 +43,11 @@ namespace UbiServices
         }
         #endregion
         #region T Class
-        public static T? Put<T>(HttpRequestMessage request) where T : class => Send<T>(request, HttpMethod.Put);
-        public static T? Post<T>(HttpRequestMessage request) where T : class => Send<T>(request, HttpMethod.Post);
-        public static T? Get<T>(HttpRequestMessage request) where T : class => Send<T>(request, HttpMethod.Get);
+        public static Task<T?> PutAsync<T>(HttpRequestMessage request) where T : class => SendAsync<T>(request, HttpMethod.Put);
+        public static Task<T?> PostAsync<T>(HttpRequestMessage request) where T : class => SendAsync<T>(request, HttpMethod.Post);
+        public static Task<T?> GetAsync<T>(HttpRequestMessage request) where T : class => SendAsync<T>(request, HttpMethod.Get);
 
-        private static T? Send<T>(HttpRequestMessage request, HttpMethod expectedMethod) where T : class
+        private static async Task<T?> SendAsync<T>(HttpRequestMessage request, HttpMethod expectedMethod) where T : class
         {
             if (request.Method != expectedMethod)
                 throw new ArgumentException($"Expected {expectedMethod} but got {request.Method}", nameof(request));
@@ -56,8 +57,8 @@ namespace UbiServices
                 try
                 {
                     Debug.WriteDebug($"{request.Method} {request.RequestUri}");
-                    using var response = Client.SendAsync(request).Result;
-                    var content = response.Content.ReadAsStringAsync().Result;
+                    using var response = await Client.SendAsync(request);
+                    var content = await response.Content.ReadAsStringAsync();
                     Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
                     Console.WriteLine(response.StatusCode);
                     if (string.IsNullOrEmpty(content)) return null;
@@ -73,7 +74,7 @@ namespace UbiServices
         }
         #endregion
         #region StatusCode
-        public static HttpStatusCode? Delete(HttpRequestMessage request)
+        public static async Task<HttpStatusCode?> DeleteAsync(HttpRequestMessage request)
         {
             if (request.Method != HttpMethod.Delete)
                 throw new ArgumentException($"Expected DELETE but got {request.Method}", nameof(request));
@@ -82,7 +83,7 @@ namespace UbiServices
             {
                 try
                 {
-                    using var response = Client.SendAsync(request).Result;
+                    using var response = await Client.SendAsync(request);
                     return response.StatusCode;
                 }
                 catch (Exception ex)

@@ -1,5 +1,7 @@
+using System;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace UbiServices.Public
 {
@@ -12,7 +14,7 @@ namespace UbiServices.Public
             /// </summary>
             /// <param name="ApplicationId">Ubi-AppId</param>
             /// <returns>JObject or Null</returns>
-            public static JsonNode? GetApplicationParameters(string ApplicationId)
+            public static async Task<JsonNode?> GetApplicationParametersAsync(string ApplicationId)
             {
                 if (!Validations.IdValidation(ApplicationId))
                     return null;
@@ -22,8 +24,15 @@ namespace UbiServices.Public
 
                 request.Headers.TryAddWithoutValidation("Ubi-AppId", ApplicationId);
 
-                return Rest.Get(request);
+                return await Rest.GetAsync(request);
             }
+
+            #region Deprecated Sync Wrappers
+            /// <summary>See <see cref="GetApplicationParametersAsync"/>.</summary>
+            [Obsolete("Use GetApplicationParametersAsync instead")]
+            public static JsonNode? GetApplicationParameters(string ApplicationId)
+                => GetApplicationParametersAsync(ApplicationId).GetAwaiter().GetResult();
+            #endregion
         }
     }
 }

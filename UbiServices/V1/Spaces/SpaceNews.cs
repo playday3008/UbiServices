@@ -1,5 +1,7 @@
+using System;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace UbiServices.Public
 {
@@ -13,7 +15,7 @@ namespace UbiServices.Public
             /// <param name="SpaceId">Space Id</param>
             /// <param name="LocaleCode"></param>
             /// <returns>JObject or Null</returns>
-            public static JsonNode? GetNews(string SpaceId, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
+            public static async Task<JsonNode?> GetNewsAsync(string SpaceId, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
             {
                 if (!Validations.IdValidation(SpaceId))
                     return null;
@@ -24,8 +26,15 @@ namespace UbiServices.Public
                 request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
                 request.Headers.TryAddWithoutValidation("Ubi-localeCode", LocaleCode.ToString().Replace("_", "-"));
 
-                return Rest.Get(request);
+                return await Rest.GetAsync(request);
             }
+
+            #region Deprecated Sync Wrappers
+            /// <summary>See <see cref="GetNewsAsync"/>.</summary>
+            [Obsolete("Use GetNewsAsync instead")]
+            public static JsonNode? GetNews(string SpaceId, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
+                => GetNewsAsync(SpaceId, LocaleCode).GetAwaiter().GetResult();
+            #endregion
         }
     }
 }

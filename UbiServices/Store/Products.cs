@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace UbiServices.Store
 {
@@ -16,7 +17,7 @@ namespace UbiServices.Store
         /// <param name="IsPC">Ubisoft or UplayPC</param>
         /// <param name="prodversion">Prod(Shop) Version</param>
         /// <returns>JObject or Null</returns>
-        public static JsonNode? GetStoreFrontByProducts(Enums.CountryCode countrycode, List<string> products, List<string> expands, bool IsPC = true, Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10)
+        public static async Task<JsonNode?> GetStoreFrontByProductsAsync(Enums.CountryCode countrycode, List<string> products, List<string> expands, bool IsPC = true, Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10)
         {
             string store = "";
             if (IsPC)
@@ -57,17 +58,29 @@ namespace UbiServices.Store
             //Console.WriteLine(URL);
             var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            return Rest.Get(request);
+            return await Rest.GetAsync(request);
         }
 
 
 
-        public static JsonNode? GetUbisoftPlus()
+        public static async Task<JsonNode?> GetUbisoftPlusAsync()
         {
             string URL = $"https://public-ubiservices.ubi.com/v1/applications/global/webservices/ubisoftplus/vault/products?storefront=ie";
             var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            return Rest.Get(request);
+            return await Rest.GetAsync(request);
         }
+
+        #region Deprecated Sync Wrappers
+        /// <summary>See <see cref="GetStoreFrontByProductsAsync"/>.</summary>
+        [Obsolete("Use GetStoreFrontByProductsAsync instead")]
+        public static JsonNode? GetStoreFrontByProducts(Enums.CountryCode countrycode, List<string> products, List<string> expands, bool IsPC = true, Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10)
+            => GetStoreFrontByProductsAsync(countrycode, products, expands, IsPC, prodversion).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="GetUbisoftPlusAsync"/>.</summary>
+        [Obsolete("Use GetUbisoftPlusAsync instead")]
+        public static JsonNode? GetUbisoftPlus()
+            => GetUbisoftPlusAsync().GetAwaiter().GetResult();
+        #endregion
     }
 }

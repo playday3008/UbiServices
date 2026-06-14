@@ -1,5 +1,7 @@
+using System;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace UbiServices.Public
 {
@@ -13,7 +15,7 @@ namespace UbiServices.Public
             /// <param name="SpaceId">Space Id</param>
             /// <param name="ParameterGroup">Filter by ParameterGroup</param>
             /// <returns>JObject or Null</returns>
-            public static JsonNode? GetSpaceParameters(string SpaceId, string ParameterGroup = "")
+            public static async Task<JsonNode?> GetSpaceParametersAsync(string SpaceId, string ParameterGroup = "")
             {
                 if (!Validations.IdValidation(SpaceId))
                     return null;
@@ -29,8 +31,15 @@ namespace UbiServices.Public
 
                 request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
 
-                return Rest.Get(request);
+                return await Rest.GetAsync(request);
             }
+
+            #region Deprecated Sync Wrappers
+            /// <summary>See <see cref="GetSpaceParametersAsync"/>.</summary>
+            [Obsolete("Use GetSpaceParametersAsync instead")]
+            public static JsonNode? GetSpaceParameters(string SpaceId, string ParameterGroup = "")
+                => GetSpaceParametersAsync(SpaceId, ParameterGroup).GetAwaiter().GetResult();
+            #endregion
         }
     }
 }

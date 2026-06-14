@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Threading.Tasks;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -18,12 +19,12 @@ namespace UbiServices.Public
         /// <param name="email">User email</param>
         /// <param name="password">User password</param>
         /// <returns>LoginJson or Null</returns>
-        public static LoginJson? Login(string email, string password)
+        public static async Task<LoginJson?> LoginAsync(string email, string password)
         {
             if (!Validations.EmailValidation(email))
                 return null;
             string b64 = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{email}:{password}"));
-            return LoginBase64(b64);
+            return await LoginBase64Async(b64);
         }
 
         /// <summary>
@@ -31,7 +32,7 @@ namespace UbiServices.Public
         /// </summary>
         /// <param name="b64">Base64 of Email:Password</param>
         /// <returns>LoginJson or Null</returns>
-        public static LoginJson? LoginBase64(string b64)
+        public static async Task<LoginJson?> LoginBase64Async(string b64)
         {
             var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
@@ -45,7 +46,7 @@ namespace UbiServices.Public
             };
             request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(request);
+            return await Rest.PostAsync<LoginJson>(request);
         }
 
         /// <summary>
@@ -54,7 +55,7 @@ namespace UbiServices.Public
         /// <param name="tfaTicket">2FA Ticket</param>
         /// <param name="tfaCode">Code from Auth device (mail,google)</param>
         /// <returns>LoginJson or Null</returns>
-        public static LoginJson? Login2FA(string tfaTicket, string tfaCode)
+        public static async Task<LoginJson?> Login2FAAsync(string tfaTicket, string tfaCode)
         {
             var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
@@ -69,7 +70,7 @@ namespace UbiServices.Public
             };
             request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(request);
+            return await Rest.PostAsync<LoginJson>(request);
         }
 
         /// <summary>
@@ -80,7 +81,7 @@ namespace UbiServices.Public
         /// <param name="trustedId">Device Id</param>
         /// <param name="TrustedName">Device Name</param>
         /// <returns></returns>
-        public static LoginJson? Login2FA_Device(string tfaTicket, string tfaCode, string trustedId, string TrustedName)
+        public static async Task<LoginJson?> Login2FA_DeviceAsync(string tfaTicket, string tfaCode, string trustedId, string TrustedName)
         {
             var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
@@ -100,7 +101,7 @@ namespace UbiServices.Public
             };
             request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(request);
+            return await Rest.PostAsync<LoginJson>(request);
         }
 
         /// <summary>
@@ -108,7 +109,7 @@ namespace UbiServices.Public
         /// </summary>
         /// <param name="rememberTicket">Remember Ticket</param>
         /// <returns>LoginJson or Null</returns>
-        public static LoginJson? LoginRemember(string rememberTicket)
+        public static async Task<LoginJson?> LoginRememberAsync(string rememberTicket)
         {
             var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
@@ -122,7 +123,7 @@ namespace UbiServices.Public
             };
             request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(request);
+            return await Rest.PostAsync<LoginJson>(request);
         }
 
         /// <summary>
@@ -131,7 +132,7 @@ namespace UbiServices.Public
         /// <param name="ticket">Ticket</param>
         /// <param name="session">Session Id</param>
         /// <returns></returns>
-        public static LoginJson? LoginRenew(string ticket, string session)
+        public static async Task<LoginJson?> LoginRenewAsync(string ticket, string session)
         {
             var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
@@ -146,7 +147,7 @@ namespace UbiServices.Public
             };
             request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(request);
+            return await Rest.PostAsync<LoginJson>(request);
         }
 
         /// <summary>
@@ -155,7 +156,7 @@ namespace UbiServices.Public
         /// <param name="rememberTicket">Remember Ticket</param>
         /// <param name="rememberDeviceTicket">Device Ticket</param>
         /// <returns>LoginJson or Null</returns>
-        public static LoginJson? LoginRememberDevice(string rememberTicket, string rememberDeviceTicket)
+        public static async Task<LoginJson?> LoginRememberDeviceAsync(string rememberTicket, string rememberDeviceTicket)
         {
             var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
@@ -170,10 +171,10 @@ namespace UbiServices.Public
             };
             request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(request);
+            return await Rest.PostAsync<LoginJson>(request);
         }
 
-        public static LoginJson? LoginB64Device(string b64, string rememberDeviceTicket)
+        public static async Task<LoginJson?> LoginB64DeviceAsync(string b64, string rememberDeviceTicket)
         {
             var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
@@ -188,7 +189,49 @@ namespace UbiServices.Public
             };
             request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(request);
+            return await Rest.PostAsync<LoginJson>(request);
         }
+
+        #region Deprecated Sync Wrappers
+        /// <summary>See <see cref="LoginAsync(string, string)"/>.</summary>
+        [Obsolete("Use LoginAsync instead")]
+        public static LoginJson? Login(string email, string password)
+            => LoginAsync(email, password).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="LoginBase64Async"/>.</summary>
+        [Obsolete("Use LoginBase64Async instead")]
+        public static LoginJson? LoginBase64(string b64)
+            => LoginBase64Async(b64).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="Login2FAAsync"/>.</summary>
+        [Obsolete("Use Login2FAAsync instead")]
+        public static LoginJson? Login2FA(string tfaTicket, string tfaCode)
+            => Login2FAAsync(tfaTicket, tfaCode).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="Login2FA_DeviceAsync"/>.</summary>
+        [Obsolete("Use Login2FA_DeviceAsync instead")]
+        public static LoginJson? Login2FA_Device(string tfaTicket, string tfaCode, string trustedId, string TrustedName)
+            => Login2FA_DeviceAsync(tfaTicket, tfaCode, trustedId, TrustedName).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="LoginRememberAsync"/>.</summary>
+        [Obsolete("Use LoginRememberAsync instead")]
+        public static LoginJson? LoginRemember(string rememberTicket)
+            => LoginRememberAsync(rememberTicket).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="LoginRenewAsync"/>.</summary>
+        [Obsolete("Use LoginRenewAsync instead")]
+        public static LoginJson? LoginRenew(string ticket, string session)
+            => LoginRenewAsync(ticket, session).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="LoginRememberDeviceAsync"/>.</summary>
+        [Obsolete("Use LoginRememberDeviceAsync instead")]
+        public static LoginJson? LoginRememberDevice(string rememberTicket, string rememberDeviceTicket)
+            => LoginRememberDeviceAsync(rememberTicket, rememberDeviceTicket).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="LoginB64DeviceAsync"/>.</summary>
+        [Obsolete("Use LoginB64DeviceAsync instead")]
+        public static LoginJson? LoginB64Device(string b64, string rememberDeviceTicket)
+            => LoginB64DeviceAsync(b64, rememberDeviceTicket).GetAwaiter().GetResult();
+        #endregion
     }
 }

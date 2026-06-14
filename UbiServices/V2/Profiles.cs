@@ -1,5 +1,7 @@
+using System;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace UbiServices.Public
 {
@@ -7,7 +9,7 @@ namespace UbiServices.Public
     {
         public static readonly string URL_ProfilesMe = Urls.GetUrl("v2/profiles/me");
 
-        public static JsonNode? GetIP(string token, string sessionId)
+        public static async Task<JsonNode?> GetIPAsync(string token, string sessionId)
         {
             var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_ProfilesMe}/iplocation");
 
@@ -15,10 +17,10 @@ namespace UbiServices.Public
             request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
             request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(request);
+            return await Rest.GetAsync(request);
         }
 
-        public static JsonNode? GetFromIP(string token, string sessionId, string IP)
+        public static async Task<JsonNode?> GetFromIPAsync(string token, string sessionId, string IP)
         {
             var request = new HttpRequestMessage(HttpMethod.Get, Urls.GetUrl("v2/iplocation/") + IP);
 
@@ -26,7 +28,19 @@ namespace UbiServices.Public
             request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
             request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(request);
+            return await Rest.GetAsync(request);
         }
+
+        #region Deprecated Sync Wrappers
+        /// <summary>See <see cref="GetIPAsync"/>.</summary>
+        [Obsolete("Use GetIPAsync instead")]
+        public static JsonNode? GetIP(string token, string sessionId)
+            => GetIPAsync(token, sessionId).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="GetFromIPAsync"/>.</summary>
+        [Obsolete("Use GetFromIPAsync instead")]
+        public static JsonNode? GetFromIP(string token, string sessionId, string IP)
+            => GetFromIPAsync(token, sessionId, IP).GetAwaiter().GetResult();
+        #endregion
     }
 }

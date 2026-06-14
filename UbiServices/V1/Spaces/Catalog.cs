@@ -1,4 +1,6 @@
+using System;
 using System.Net.Http;
+using System.Threading.Tasks;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -16,7 +18,7 @@ namespace UbiServices.Public
             /// <param name="offset">Offset where to start from</param>
             /// <param name="limit">Limited number of category</param>
             /// <returns>CatalogRoot or Null</returns>
-            public static CatalogRoot? GetCatalog(string token, string sessionId, bool defaultOnly = true, uint offset = 0, uint limit = 100)
+            public static async Task<CatalogRoot?> GetCatalogAsync(string token, string sessionId, bool defaultOnly = true, uint offset = 0, uint limit = 100)
             {
                 if (!Validations.IdValidation(sessionId))
                     return null;
@@ -33,8 +35,15 @@ namespace UbiServices.Public
                 request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
                 request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-                return Rest.Get<CatalogRoot>(request);
+                return await Rest.GetAsync<CatalogRoot>(request);
             }
+
+            #region Deprecated Sync Wrappers
+            /// <summary>See <see cref="GetCatalogAsync"/>.</summary>
+            [Obsolete("Use GetCatalogAsync instead")]
+            public static CatalogRoot? GetCatalog(string token, string sessionId, bool defaultOnly = true, uint offset = 0, uint limit = 100)
+                => GetCatalogAsync(token, sessionId, defaultOnly, offset, limit).GetAwaiter().GetResult();
+            #endregion
         }
     }
 }

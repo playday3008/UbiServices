@@ -1,5 +1,7 @@
+using System;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace UbiServices.Public
 {
@@ -14,7 +16,7 @@ namespace UbiServices.Public
             /// <param name="AuthTicket"></param>
             /// <param name="LocaleCode"></param>
             /// <returns>JObject or Null</returns>
-            public static JsonNode? GetSpaceAllItems(string SpaceId, string AuthTicket, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
+            public static async Task<JsonNode?> GetSpaceAllItemsAsync(string SpaceId, string AuthTicket, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
             {
                 if (!Validations.IdValidation(SpaceId))
                     return null;
@@ -27,8 +29,15 @@ namespace UbiServices.Public
                 request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={AuthTicket}");
                 request.Headers.TryAddWithoutValidation("Ubi-LocaleCode", LocaleCode.ToString().Replace("_", "-"));
 
-                return Rest.Get(request);
+                return await Rest.GetAsync(request);
             }
+
+            #region Deprecated Sync Wrappers
+            /// <summary>See <see cref="GetSpaceAllItemsAsync"/>.</summary>
+            [Obsolete("Use GetSpaceAllItemsAsync instead")]
+            public static JsonNode? GetSpaceAllItems(string SpaceId, string AuthTicket, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
+                => GetSpaceAllItemsAsync(SpaceId, AuthTicket, LocaleCode).GetAwaiter().GetResult();
+            #endregion
         }
     }
 }

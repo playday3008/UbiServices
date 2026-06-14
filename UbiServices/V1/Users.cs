@@ -1,4 +1,6 @@
+using System;
 using System.Net.Http;
+using System.Threading.Tasks;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -12,7 +14,7 @@ namespace UbiServices.Public
         /// <param name="token">Ubi Token</param>
         /// <param name="sessionId">Session Id</param>
         /// <returns>v2UserMe or Null</returns>
-        public static v2UserMe? GetUsersMe(string token, string sessionId)
+        public static async Task<v2UserMe?> GetUsersMeAsync(string token, string sessionId)
         {
             var request = new HttpRequestMessage(HttpMethod.Post, URL_UsersMe);
 
@@ -20,7 +22,14 @@ namespace UbiServices.Public
             request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
             request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Post<v2UserMe>(request);
+            return await Rest.PostAsync<v2UserMe>(request);
         }
+
+        #region Deprecated Sync Wrappers
+        /// <summary>See <see cref="GetUsersMeAsync"/>.</summary>
+        [Obsolete("Use GetUsersMeAsync instead")]
+        public static v2UserMe? GetUsersMe(string token, string sessionId)
+            => GetUsersMeAsync(token, sessionId).GetAwaiter().GetResult();
+        #endregion
     }
 }

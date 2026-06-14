@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 using UbiServices.Records;
 
 namespace UbiServices.Store
@@ -15,7 +17,7 @@ namespace UbiServices.Store
         /// </summary>
         /// <param name="requests"></param>
         /// <returns>JObject or Null</returns>
-        public static JsonNode? PostStoreAlgoliaSearch(List<Request> requests)
+        public static async Task<JsonNode?> PostStoreAlgoliaSearchAsync(List<Request> requests)
         {
             string URL = $"https://xely3u4lod-dsn.algolia.net/1/indexes/*/queries?x-algolia-agent=Algolia%20for%20JavaScript%20(3.35.1)%3B%20Browser&x-algolia-application-id=XELY3U4LOD&x-algolia-api-key=5638539fd9edb8f2c6b024b49ec375bd";
             var request = new HttpRequestMessage(HttpMethod.Post, URL);
@@ -23,7 +25,7 @@ namespace UbiServices.Store
             var req = new RequestRoot(requests);
             request.Content = new StringContent(JsonSerializer.Serialize(req), Encoding.UTF8, "application/json");
 
-            return Rest.Post(request);
+            return await Rest.PostAsync(request);
         }
 
         /// <summary>
@@ -32,7 +34,7 @@ namespace UbiServices.Store
         /// <param name="storeType">ie,uk,us</param>
         /// <param name="productIds">List of productIds</param>
         /// <returns>JObject or Null</returns>
-        public static JsonNode? PostStoreAlgoliaQuery(Enums.CountryCode storeType, List<string> productIds)
+        public static async Task<JsonNode?> PostStoreAlgoliaQueryAsync(Enums.CountryCode storeType, List<string> productIds)
         {
             string URL = $"https://xely3u4lod-dsn.algolia.net/1/indexes/{storeType.ToString()}_custom_MFE/query?x-algolia-agent=Algolia%20for%20JavaScript%20(4.8.5)%3B%20Browser&x-algolia-application-id=XELY3U4LOD&x-algolia-api-key=5638539fd9edb8f2c6b024b49ec375bd";
             var request = new HttpRequestMessage(HttpMethod.Post, URL);
@@ -48,17 +50,34 @@ namespace UbiServices.Store
 
             request.Content = new StringContent("{\"query\":\"" + jointed + "\"}", Encoding.UTF8, "application/json");
 
-            return Rest.Post(request);
+            return await Rest.PostAsync(request);
         }
 
-        public static JsonNode? GetStoreAlgolia(Enums.LocaleCode locale)
+        public static async Task<JsonNode?> GetStoreAlgoliaAsync(Enums.LocaleCode locale)
         {
             string URL = $"https://avcvysejs1-dsn.algolia.net/1/indexes/products_{locale.ToString()}_default?&query=&hitsPerPage=10000";
             var request = new HttpRequestMessage(HttpMethod.Get, URL);
             request.Headers.TryAddWithoutValidation("X-Algolia-Api-Key", "9258b782262f815cdfee54a00cf69d02");
             request.Headers.TryAddWithoutValidation("X-Algolia-Application-Id", "AVCVYSEJS1");
 
-            return Rest.Get(request);
+            return await Rest.GetAsync(request);
         }
+
+        #region Deprecated Sync Wrappers
+        /// <summary>See <see cref="PostStoreAlgoliaSearchAsync"/>.</summary>
+        [Obsolete("Use PostStoreAlgoliaSearchAsync instead")]
+        public static JsonNode? PostStoreAlgoliaSearch(List<Request> requests)
+            => PostStoreAlgoliaSearchAsync(requests).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="PostStoreAlgoliaQueryAsync"/>.</summary>
+        [Obsolete("Use PostStoreAlgoliaQueryAsync instead")]
+        public static JsonNode? PostStoreAlgoliaQuery(Enums.CountryCode storeType, List<string> productIds)
+            => PostStoreAlgoliaQueryAsync(storeType, productIds).GetAwaiter().GetResult();
+
+        /// <summary>See <see cref="GetStoreAlgoliaAsync"/>.</summary>
+        [Obsolete("Use GetStoreAlgoliaAsync instead")]
+        public static JsonNode? GetStoreAlgolia(Enums.LocaleCode locale)
+            => GetStoreAlgoliaAsync(locale).GetAwaiter().GetResult();
+        #endregion
     }
 }

@@ -1,5 +1,7 @@
+using System;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace UbiServices.Public
 {
@@ -12,7 +14,7 @@ namespace UbiServices.Public
             /// </summary>
             /// <param name="SpaceId">Space Id</param>
             /// <returns>JObject or Null</returns>
-            public static JsonNode? GetSpaceCards(string SpaceId)
+            public static async Task<JsonNode?> GetSpaceCardsAsync(string SpaceId)
             {
                 if (!Validations.IdValidation(SpaceId))
                     return null;
@@ -23,8 +25,15 @@ namespace UbiServices.Public
 
                 request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
 
-                return Rest.Get(request);
+                return await Rest.GetAsync(request);
             }
+
+            #region Deprecated Sync Wrappers
+            /// <summary>See <see cref="GetSpaceCardsAsync"/>.</summary>
+            [Obsolete("Use GetSpaceCardsAsync instead")]
+            public static JsonNode? GetSpaceCards(string SpaceId)
+                => GetSpaceCardsAsync(SpaceId).GetAwaiter().GetResult();
+            #endregion
         }
     }
 }

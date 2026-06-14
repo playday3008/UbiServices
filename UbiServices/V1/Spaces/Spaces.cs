@@ -1,4 +1,6 @@
+using System;
 using System.Net.Http;
+using System.Threading.Tasks;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -13,7 +15,7 @@ namespace UbiServices.Public
             /// </summary>
             /// <param name="SpaceId">Space Id</param>
             /// <returns>V1Spaces or Null</returns>
-            public static V1Spaces? GetSpaces(string SpaceId)
+            public static async Task<V1Spaces?> GetSpacesAsync(string SpaceId)
             {
                 if (!Validations.IdValidation(SpaceId))
                     return null;
@@ -23,8 +25,15 @@ namespace UbiServices.Public
 
                 request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
 
-                return Rest.Get<V1Spaces>(request);
+                return await Rest.GetAsync<V1Spaces>(request);
             }
+
+            #region Deprecated Sync Wrappers
+            /// <summary>See <see cref="GetSpacesAsync"/>.</summary>
+            [Obsolete("Use GetSpacesAsync instead")]
+            public static V1Spaces? GetSpaces(string SpaceId)
+                => GetSpacesAsync(SpaceId).GetAwaiter().GetResult();
+            #endregion
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace UbiServices.Others
 {
@@ -11,14 +12,14 @@ namespace UbiServices.Others
         /// <param name="UserId">User Id</param>
         /// <param name="size">256</param>
         /// <returns>Byte Array or null</returns>
-        public static byte[]? GetAvatar(string UserId, string size)
+        public static async Task<byte[]?> GetAvatarAsync(string UserId, string size)
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, $"https://ubisoft-avatars.akamaized.net/{UserId}/default_{size}_{size}.png");
 
             try
             {
-                using var response = Rest.Client.SendAsync(request).Result;
-                var bytes = response.Content.ReadAsByteArrayAsync().Result;
+                using var response = await Rest.Client.SendAsync(request);
+                var bytes = await response.Content.ReadAsByteArrayAsync();
                 if (bytes.Length == 0) return null;
                 Console.WriteLine(response.StatusCode);
                 return bytes;
@@ -30,5 +31,12 @@ namespace UbiServices.Others
                 return null;
             }
         }
+
+        #region Deprecated Sync Wrappers
+        /// <summary>See <see cref="GetAvatarAsync"/>.</summary>
+        [Obsolete("Use GetAvatarAsync instead")]
+        public static byte[]? GetAvatar(string UserId, string size)
+            => GetAvatarAsync(UserId, size).GetAwaiter().GetResult();
+        #endregion
     }
 }

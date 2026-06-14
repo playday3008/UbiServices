@@ -1,4 +1,6 @@
+using System;
 using System.Net.Http;
+using System.Threading.Tasks;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -14,7 +16,7 @@ namespace UbiServices.Public
             /// </summary>
             /// <param name="ApplicationId">Ubi-AppId</param>
             /// <returns>V2Applications or Null</returns>
-            public static V2Applications? GetApplications(string ApplicationId)
+            public static async Task<V2Applications?> GetApplicationsAsync(string ApplicationId)
             {
                 if (!Validations.IdValidation(ApplicationId))
                     return null;
@@ -24,8 +26,15 @@ namespace UbiServices.Public
 
                 request.Headers.TryAddWithoutValidation("Ubi-AppId", ApplicationId);
 
-                return Rest.Get<V2Applications>(request);
+                return await Rest.GetAsync<V2Applications>(request);
             }
+
+            #region Deprecated Sync Wrappers
+            /// <summary>See <see cref="GetApplicationsAsync"/>.</summary>
+            [Obsolete("Use GetApplicationsAsync instead")]
+            public static V2Applications? GetApplications(string ApplicationId)
+                => GetApplicationsAsync(ApplicationId).GetAwaiter().GetResult();
+            #endregion
         }
     }
 }

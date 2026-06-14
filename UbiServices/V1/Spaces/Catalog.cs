@@ -1,4 +1,4 @@
-﻿using RestSharp;
+using System.Net.Http;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -27,14 +27,13 @@ namespace UbiServices.Public
                 URL += "&offset=" + offset.ToString().ToLower();
                 URL += "&limit=" + limit.ToString().ToLower();
 
-                var client = new RestClient(URL);
-                var request = new RestRequest();
+                var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-                request.AddHeader("Ubi-AppId", V3.AppID);
-                request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-                request.AddHeader("Ubi-SessionId", sessionId);
+                request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+                request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+                request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-                return Rest.Get<CatalogRoot>(client, request);
+                return Rest.Get<CatalogRoot>(request);
             }
         }
     }

@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using RestSharp;
 using UbiServices.Records;
 
 namespace UbiServices.Store
@@ -17,13 +18,12 @@ namespace UbiServices.Store
         public static JsonNode? PostStoreAlgoliaSearch(List<Request> requests)
         {
             string URL = $"https://xely3u4lod-dsn.algolia.net/1/indexes/*/queries?x-algolia-agent=Algolia%20for%20JavaScript%20(3.35.1)%3B%20Browser&x-algolia-application-id=XELY3U4LOD&x-algolia-api-key=5638539fd9edb8f2c6b024b49ec375bd";
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL);
 
             var req = new RequestRoot(requests);
-            request.AddBody(JsonSerializer.Serialize(req));
+            request.Content = new StringContent(JsonSerializer.Serialize(req), Encoding.UTF8, "application/json");
 
-            return Rest.Post(client, request);
+            return Rest.Post(request);
         }
 
         /// <summary>
@@ -35,8 +35,7 @@ namespace UbiServices.Store
         public static JsonNode? PostStoreAlgoliaQuery(Enums.CountryCode storeType, List<string> productIds)
         {
             string URL = $"https://xely3u4lod-dsn.algolia.net/1/indexes/{storeType.ToString()}_custom_MFE/query?x-algolia-agent=Algolia%20for%20JavaScript%20(4.8.5)%3B%20Browser&x-algolia-application-id=XELY3U4LOD&x-algolia-api-key=5638539fd9edb8f2c6b024b49ec375bd";
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL);
             string jointed = "";
             if (productIds.Count == 1)
             {
@@ -47,21 +46,19 @@ namespace UbiServices.Store
                 jointed = string.Join(",", productIds);
             }
 
-            request.AddBody("{\"query\":\"" + jointed + "\"}");
+            request.Content = new StringContent("{\"query\":\"" + jointed + "\"}", Encoding.UTF8, "application/json");
 
-            return Rest.Post(client, request);
+            return Rest.Post(request);
         }
 
         public static JsonNode? GetStoreAlgolia(Enums.LocaleCode locale)
         {
             string URL = $"https://avcvysejs1-dsn.algolia.net/1/indexes/products_{locale.ToString()}_default?&query=&hitsPerPage=10000";
-            var client = new RestClient(URL);
-            var request = new RestRequest();
-            request = request.AddHeader("Content-Type", "application/json");
-            request = request.AddHeader("X-Algolia-Api-Key", "9258b782262f815cdfee54a00cf69d02");
-            request = request.AddHeader("X-Algolia-Application-Id", "AVCVYSEJS1");
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
+            request.Headers.TryAddWithoutValidation("X-Algolia-Api-Key", "9258b782262f815cdfee54a00cf69d02");
+            request.Headers.TryAddWithoutValidation("X-Algolia-Application-Id", "AVCVYSEJS1");
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
     }
 }

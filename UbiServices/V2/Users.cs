@@ -1,5 +1,6 @@
-﻿using System.Text.Json.Nodes;
-using RestSharp;
+using System.Net.Http;
+using System.Text;
+using System.Text.Json.Nodes;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -16,42 +17,39 @@ namespace UbiServices.Public
         /// <returns>v2UserMe or Null</returns>
         public static v2UserMe? GetUsersMe(string token, string sessionId)
         {
-            var client = new RestClient(URL_UsersMe);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL_UsersMe);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get<v2UserMe>(client, request);
+            return Rest.Get<v2UserMe>(request);
         }
 
 
         public static JsonNode? GetCommunicationPreferences(string token, string sessionId)
         {
-            var client = new RestClient($"{URL_UsersMe}/communicationPreferences");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_UsersMe}/communicationPreferences");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? ConnectSteam(string steamtoken, string uplaytoken, string sessionId, string userId)
         {
-            var client = new RestClient($"{URL_UsersMe}/{userId}/profiles");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, $"{URL_UsersMe}/{userId}/profiles");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"steam t={steamtoken}");
-            request.AddHeader("Ubi-SessionId", sessionId);
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
-            request.AddHeader("User-Agent", "Massgate");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"steam t={steamtoken}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("User-Agent", "Massgate");
 
-            request.AddStringBody("{\"otherTicket\":\"" + uplaytoken  +"\"}", DataFormat.Json);
-            return Rest.Post(client, request);
+            request.Content = new StringContent("{\"otherTicket\":\"" + uplaytoken + "\"}", Encoding.UTF8, "application/json");
+            return Rest.Post(request);
         }
     }
 }

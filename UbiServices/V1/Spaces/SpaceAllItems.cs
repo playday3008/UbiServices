@@ -1,5 +1,5 @@
-﻿using System.Text.Json.Nodes;
-using RestSharp;
+using System.Net.Http;
+using System.Text.Json.Nodes;
 
 namespace UbiServices.Public
 {
@@ -21,14 +21,13 @@ namespace UbiServices.Public
 
                 string URL = $"{URL_V1Spaces}{SpaceId}/items/all";
 
-                var client = new RestClient(URL);
-                var request = new RestRequest();
+                var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-                request.AddHeader("Ubi-AppId", V3.AppID);
-                request.AddHeader("Authorization", $"Ubi_v1 t={AuthTicket}");
-                request.AddHeader("Ubi-LocaleCode", LocaleCode.ToString().Replace("_", "-"));
+                request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+                request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={AuthTicket}");
+                request.Headers.TryAddWithoutValidation("Ubi-LocaleCode", LocaleCode.ToString().Replace("_", "-"));
 
-                return Rest.Get(client, request);
+                return Rest.Get(request);
             }
         }
     }

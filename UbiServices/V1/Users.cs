@@ -1,4 +1,4 @@
-﻿using RestSharp;
+using System.Net.Http;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -14,14 +14,13 @@ namespace UbiServices.Public
         /// <returns>v2UserMe or Null</returns>
         public static v2UserMe? GetUsersMe(string token, string sessionId)
         {
-            var client = new RestClient(URL_UsersMe);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_UsersMe);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Post<v2UserMe>(client, request);
+            return Rest.Post<v2UserMe>(request);
         }
     }
 }

@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Net;
+using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using RestSharp;
 
 namespace UbiServices.Public
 {
@@ -20,14 +20,13 @@ namespace UbiServices.Public
         /// <returns>JObject or Null</returns>
         public static JsonNode? GetTrustedDevices(string token, string sessionId)
         {
-            var client = new RestClient(URL_Devices);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL_Devices);
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         /// <summary>
@@ -40,19 +39,18 @@ namespace UbiServices.Public
         /// <returns>JObject or Null</returns>
         public static JsonNode? UpdateTrustedDevices(string token, string sessionId, string deviceId, string DeviceName)
         {
-            var client = new RestClient(URL_Devices + $"/{deviceId}");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Put, URL_Devices + $"/{deviceId}");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
             var rem = new
             {
                 friendlyName = DeviceName
             };
-            request.AddBody(JsonSerializer.Serialize(rem), "application/json");
+            request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Put(client, request);
+            return Rest.Put(request);
         }
 
         /// <summary>
@@ -64,14 +62,13 @@ namespace UbiServices.Public
         /// <returns>StatusCode or Null</returns>
         public static HttpStatusCode? DeleteTrustedDevices(string token, string sessionId, string deviceId)
         {
-            var client = new RestClient(URL_Devices + $"/{deviceId}");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Delete, URL_Devices + $"/{deviceId}");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Delete(client, request);
+            return Rest.Delete(request);
         }
 
         /// <summary>

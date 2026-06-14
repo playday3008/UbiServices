@@ -1,5 +1,5 @@
-﻿using System.Text.Json.Nodes;
-using RestSharp;
+using System.Net.Http;
+using System.Text.Json.Nodes;
 
 namespace UbiServices.Public
 {
@@ -9,26 +9,24 @@ namespace UbiServices.Public
 
         public static JsonNode? GetIP(string token, string sessionId)
         {
-            var client = new RestClient($"{URL_ProfilesMe}/iplocation");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_ProfilesMe}/iplocation");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? GetFromIP(string token, string sessionId, string IP)
         {
-            var client = new RestClient(Urls.GetUrl("v2/iplocation/") + IP);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, Urls.GetUrl("v2/iplocation/") + IP);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
     }
 }

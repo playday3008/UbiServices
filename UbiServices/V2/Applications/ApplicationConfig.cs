@@ -1,5 +1,5 @@
-﻿using System.Text.Json.Nodes;
-using RestSharp;
+using System.Net.Http;
+using System.Text.Json.Nodes;
 
 namespace UbiServices.Public
 {
@@ -18,12 +18,11 @@ namespace UbiServices.Public
                     return null;
 
                 string URL = $"{URL_V2Applications}{ApplicationId}/configuration";
-                var client = new RestClient(URL);
-                var request = new RestRequest();
+                var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-                request.AddHeader("Ubi-AppId", ApplicationId);
+                request.Headers.TryAddWithoutValidation("Ubi-AppId", ApplicationId);
 
-                return Rest.Get(client, request);
+                return Rest.Get(request);
             }
         }
     }

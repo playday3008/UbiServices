@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Net.Http;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using RestSharp;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -19,14 +20,13 @@ namespace UbiServices.Public
         /// <returns>UsersMe or Null</returns>
         public static UsersMe? GetUsersMe(string token, string sessionId)
         {
-            var client = new RestClient($"{URL_Users}me");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Users}me");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get<UsersMe>(client, request);
+            return Rest.Get<UsersMe>(request);
         }
 
         /// <summary>
@@ -52,43 +52,40 @@ namespace UbiServices.Public
                 URL += "?fields=" + filedscommas;
             }
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? GetRoamingProfiles(string token, string sessionId, string spaceId)
         {
-            var client = new RestClient($"{URL_Users}me/roamingProfiles?spaceIds={spaceId}");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Users}me/roamingProfiles?spaceIds={spaceId}");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? ResetPassword(string token, string sessionId, string EmailAddress)
         {
-            var client = new RestClient($"{URL_Users}startResetPassword");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, $"{URL_Users}startResetPassword");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
 
-            request.AddBody(JsonSerializer.Serialize(new
+            request.Content = new StringContent(JsonSerializer.Serialize(new
             {
                 email = EmailAddress
-            }));
-            return Rest.Post(client, request);
+            }), Encoding.UTF8, "application/json");
+            return Rest.Post(request);
         }
 
         /// <summary>
@@ -104,13 +101,12 @@ namespace UbiServices.Public
         /// <returns></returns>
         public static JsonNode? CreateAccount(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
         {
-            var client = new RestClient($"{URL_Users}validateCreation");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, $"{URL_Users}validateCreation");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
 
-            request.AddBody(JsonSerializer.Serialize(new
+            request.Content = new StringContent(JsonSerializer.Serialize(new
             {
                 email = EmailAddress,
                 password = Password,
@@ -119,35 +115,33 @@ namespace UbiServices.Public
                 country = Country,
                 preferredLanguage = PreferredLanguage,
                 legalOptinsKey = LegalOptinsKey
-            }));
-            return Rest.Post(client, request);
+            }), Encoding.UTF8, "application/json");
+            return Rest.Post(request);
         }
 
         public static JsonNode? ActivateAccount(string EmailAddress, string ActivationKey)
         {
-            var client = new RestClient($"{URL_Users}completeActivation");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, $"{URL_Users}completeActivation");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
 
-            request.AddBody(JsonSerializer.Serialize(new
+            request.Content = new StringContent(JsonSerializer.Serialize(new
             {
                 email = EmailAddress,
                 activationKey = ActivationKey
-            }));
-            return Rest.Post(client, request);
+            }), Encoding.UTF8, "application/json");
+            return Rest.Post(request);
         }
 
         public static JsonNode? CreateAccountAfterValidated(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
         {
-            var client = new RestClient(URL_Users.Remove(URL_Users.Length - 1));
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_Users.Remove(URL_Users.Length - 1));
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
 
-            request.AddBody(JsonSerializer.Serialize(new
+            request.Content = new StringContent(JsonSerializer.Serialize(new
             {
                 email = EmailAddress,
                 password = Password,
@@ -156,32 +150,30 @@ namespace UbiServices.Public
                 country = Country,
                 preferredLanguage = PreferredLanguage,
                 legalOptinsKey = LegalOptinsKey
-            }));
-            return Rest.Post(client, request);
+            }), Encoding.UTF8, "application/json");
+            return Rest.Post(request);
         }
 
         public static JsonNode? GetProfiles(string token, string sessionId, string UserId)
         {
-            var client = new RestClient($"{URL_Users}{UserId}/profiles");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Users}{UserId}/profiles");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? GetInitialProfiles(string token, string sessionId, string UserId)
         {
-            var client = new RestClient($"{URL_Users}{UserId}/initialProfiles");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Users}{UserId}/initialProfiles");
 
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
     }
 }

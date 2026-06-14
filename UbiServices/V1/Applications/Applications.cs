@@ -1,4 +1,4 @@
-﻿using RestSharp;
+using System.Net.Http;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -19,12 +19,11 @@ namespace UbiServices.Public
                     return null;
 
                 string URL = $"{URL_V1Applications}{ApplicationId}";
-                var client = new RestClient(URL);
-                var request = new RestRequest();
+                var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-                request.AddHeader("Ubi-AppId", ApplicationId);
+                request.Headers.TryAddWithoutValidation("Ubi-AppId", ApplicationId);
 
-                return Rest.Get<V1Applications>(client, request);
+                return Rest.Get<V1Applications>(request);
             }
         }
     }

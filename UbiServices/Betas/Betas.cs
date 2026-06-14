@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Text;
 using System.Text.Json.Nodes;
-using RestSharp;
 using UbiServices.Public;
 using UbiServices.Records;
 
@@ -17,13 +18,12 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/betas";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            return Rest.Get<List<BetasRoot>>(client, request);
+            return Rest.Get<List<BetasRoot>>(request);
         }
 
         /// <summary>
@@ -36,13 +36,12 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/profiles/{ProfileId}";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            return Rest.Get<BetasProfileRoot>(client, request);
+            return Rest.Get<BetasProfileRoot>(request);
         }
 
         /// <summary>
@@ -55,13 +54,12 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         /// <summary>
@@ -74,13 +72,12 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         /// <summary>
@@ -94,13 +91,12 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         /// <summary>
@@ -114,13 +110,12 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/playergroups";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         /// <summary>
@@ -135,13 +130,12 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/playergroups/{PlayerGroupId}";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         /// <summary>
@@ -158,24 +152,7 @@ namespace UbiServices
         public static JsonNode? JoinToBeta(string AuthTicket, string BetaCode, string PhaseId, string ProfileId, string PlatfromId, string bodyJson, string Method = "POST")
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}?platformId={PlatfromId}";
-
-            var client = new RestClient(URL);
-            var request = new RestRequest();
-
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
-
-            request.AddBody(bodyJson);
-
-            if (Method == "PUT")
-            {
-                return Rest.Put(client, request);
-            }
-            else if (Method == "POST")
-            {
-                return Rest.Post(client, request);
-            }
-            return null;
+            return SendBetaRequest(URL, AuthTicket, bodyJson, Method);
         }
 
         /// <summary>
@@ -193,24 +170,7 @@ namespace UbiServices
         public static JsonNode? JoinToBetaGroup(string AuthTicket, string BetaCode, string PhaseId, string PlayerGroupId, string ProfileId, string PlatfromId, string bodyJson, string Method = "POST")
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}/playergroups/{PlayerGroupId}?platformId={PlatfromId}";
-
-            var client = new RestClient(URL);
-            var request = new RestRequest();
-
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
-
-            request.AddBody(bodyJson);
-
-            if (Method == "PUT")
-            {
-                return Rest.Put(client, request);
-            }
-            else if (Method == "POST")
-            {
-                return Rest.Post(client, request);
-            }
-            return null;
+            return SendBetaRequest(URL, AuthTicket, bodyJson, Method);
         }
 
         /// <summary>
@@ -227,15 +187,14 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}/friends?platformId={PlatfromId}";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            request.AddBody("{\"Friends\":[{\"FriendId\":\"" + FriendsId + "\"}]}");
+            request.Content = new StringContent("{\"Friends\":[{\"FriendId\":\"" + FriendsId + "\"}]}", Encoding.UTF8, "application/json");
 
-            return Rest.Post(client, request);
+            return Rest.Post(request);
         }
 
         /// <summary>
@@ -253,15 +212,14 @@ namespace UbiServices
         {
             string URL = $"https://beta.ubi.com/api/v1/{BetaCode}/phases/{PhaseId}/players/{ProfileId}/playergroups/{PlayerGroupId}/friends?platformId={PlatfromId}";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL);
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", AuthTicket);
 
-            request.AddBody("{\"Friends\":[{\"FriendId\":\"" + FriendsId + "\"}]}");
+            request.Content = new StringContent("{\"Friends\":[{\"FriendId\":\"" + FriendsId + "\"}]}", Encoding.UTF8, "application/json");
 
-            return Rest.Post(client, request);
+            return Rest.Post(request);
         }
 
         /// <summary>
@@ -287,23 +245,20 @@ namespace UbiServices
 
             URL += $"?platformId={oldPlatform}&newPlatformId={newPlatform}";
 
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            return SendBetaRequest(URL, AuthTicket, "{}", Method);
+        }
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Ubi-Ticket", AuthTicket);
+        private static JsonNode? SendBetaRequest(string url, string authTicket, string bodyJson, string method)
+        {
+            if (method != "PUT" && method != "POST") return null;
 
-            request.AddBody("{}");
+            var httpMethod = method == "PUT" ? HttpMethod.Put : HttpMethod.Post;
+            var request = new HttpRequestMessage(httpMethod, url);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-Ticket", authTicket);
+            request.Content = new StringContent(bodyJson, Encoding.UTF8, "application/json");
 
-            if (Method == "PUT")
-            {
-                return Rest.Put(client, request);
-            }
-            else if (Method == "POST")
-            {
-                return Rest.Post(client, request);
-            }
-            return null;
+            return method == "PUT" ? Rest.Put(request) : Rest.Post(request);
         }
     }
 }

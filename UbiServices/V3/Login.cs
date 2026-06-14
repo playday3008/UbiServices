@@ -1,7 +1,7 @@
 ﻿using System;
+using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using RestSharp;
 using UbiServices.Records;
 
 namespace UbiServices.Public
@@ -33,21 +33,19 @@ namespace UbiServices.Public
         /// <returns>LoginJson or Null</returns>
         public static LoginJson? LoginBase64(string b64)
         {
-            var client = new RestClient(URL_Session);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
-            request.AddHeader("Authorization", $"Basic {b64}");
-            request.AddHeader("User-Agent", UserAgent);
-            request.AddHeader("Content-Type", "application/json");
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
-            request.AddHeader("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Basic {b64}");
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
             RemMe rem = new()
             {
                 RememberMe = true
             };
-            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
+            request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(client, request);
+            return Rest.Post<LoginJson>(request);
         }
 
         /// <summary>
@@ -58,22 +56,20 @@ namespace UbiServices.Public
         /// <returns>LoginJson or Null</returns>
         public static LoginJson? Login2FA(string tfaTicket, string tfaCode)
         {
-            var client = new RestClient(URL_Session);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
-            request.AddHeader("Authorization", $"ubi_2fa_v1 t={tfaTicket}");
-            request.AddHeader("Ubi-2FACode", tfaCode);
-            request.AddHeader("User-Agent", UserAgent);
-            request.AddHeader("Content-Type", "application/json");
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
-            request.AddHeader("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"ubi_2fa_v1 t={tfaTicket}");
+            request.Headers.TryAddWithoutValidation("Ubi-2FACode", tfaCode);
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
             RemMe rem = new()
             {
                 RememberMe = true
             };
-            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
+            request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(client, request);
+            return Rest.Post<LoginJson>(request);
         }
 
         /// <summary>
@@ -86,15 +82,13 @@ namespace UbiServices.Public
         /// <returns></returns>
         public static LoginJson? Login2FA_Device(string tfaTicket, string tfaCode, string trustedId, string TrustedName)
         {
-            var client = new RestClient(URL_Session);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
-            request.AddHeader("Authorization", $"ubi_2fa_v1 t={tfaTicket}");
-            request.AddHeader("ubi-2facode", tfaCode);
-            request.AddHeader("User-Agent", UserAgent);
-            request.AddHeader("Content-Type", "application/json");
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
-            request.AddHeader("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"ubi_2fa_v1 t={tfaTicket}");
+            request.Headers.TryAddWithoutValidation("ubi-2facode", tfaCode);
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
             RemMe rem = new()
             {
                 RememberMe = true,
@@ -104,9 +98,9 @@ namespace UbiServices.Public
                     Id = trustedId
                 }
             };
-            request.AddBody(JsonSerializer.Serialize(rem),ContentType.Json);
+            request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(client, request);
+            return Rest.Post<LoginJson>(request);
         }
 
         /// <summary>
@@ -116,21 +110,19 @@ namespace UbiServices.Public
         /// <returns>LoginJson or Null</returns>
         public static LoginJson? LoginRemember(string rememberTicket)
         {
-            var client = new RestClient(URL_Session);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
-            request.AddHeader("Authorization", $"rm_v1 t={rememberTicket}");
-            request.AddHeader("User-Agent", UserAgent);
-            request.AddHeader("Content-Type", "application/json");
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
-            request.AddHeader("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"rm_v1 t={rememberTicket}");
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
             RemMe rem = new()
             {
                 RememberMe = true
             };
-            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
+            request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(client, request);
+            return Rest.Post<LoginJson>(request);
         }
 
         /// <summary>
@@ -141,22 +133,20 @@ namespace UbiServices.Public
         /// <returns></returns>
         public static LoginJson? LoginRenew(string ticket, string session)
         {
-            var client = new RestClient(URL_Session);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
-            request.AddHeader("Authorization", $"Ubi_v1 t={ticket}");
-            request.AddHeader("User-Agent", UserAgent);
-            request.AddHeader("Content-Type", "application/json");
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Ubi-SessionId", session);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={ticket}");
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", session);
             RemMe rem = new()
             {
                 RememberMe = true
             };
-            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
+            request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(client, request);
+            return Rest.Post<LoginJson>(request);
         }
 
         /// <summary>
@@ -167,42 +157,38 @@ namespace UbiServices.Public
         /// <returns>LoginJson or Null</returns>
         public static LoginJson? LoginRememberDevice(string rememberTicket, string rememberDeviceTicket)
         {
-            var client = new RestClient(URL_Session);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
-            request.AddHeader("Authorization", $"rm_v1 t={rememberTicket}");
-            request.AddHeader("User-Agent", UserAgent);
-            request.AddHeader("Content-Type", "application/json");
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Ubi-RememberDeviceTicket", rememberDeviceTicket);
+            request.Headers.TryAddWithoutValidation("Authorization", $"rm_v1 t={rememberTicket}");
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-RememberDeviceTicket", rememberDeviceTicket);
             RemMe rem = new()
             {
                 RememberMe = true
             };
-            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
+            request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(client, request);
+            return Rest.Post<LoginJson>(request);
         }
 
         public static LoginJson? LoginB64Device(string b64, string rememberDeviceTicket)
         {
-            var client = new RestClient(URL_Session);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
-            request.AddHeader("Authorization", $"Basic {b64}");
-            request.AddHeader("User-Agent", UserAgent);
-            request.AddHeader("Content-Type", "application/json");
-            request.AddHeader("Ubi-RequestedPlatformType", "uplay");
-            request.AddHeader("Ubi-AppId", AppID);
-            request.AddHeader("Ubi-RememberDeviceTicket", rememberDeviceTicket);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Basic {b64}");
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-RememberDeviceTicket", rememberDeviceTicket);
             RemMe rem = new()
             {
                 RememberMe = true
             };
-            request.AddBody(JsonSerializer.Serialize(rem), ContentType.Json);
+            request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
-            return Rest.Post<LoginJson>(client, request);
+            return Rest.Post<LoginJson>(request);
         }
     }
 }

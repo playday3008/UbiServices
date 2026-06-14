@@ -1,5 +1,5 @@
-﻿using System.Text.Json.Nodes;
-using RestSharp;
+using System.Net.Http;
+using System.Text.Json.Nodes;
 
 namespace UbiServices.Public
 {
@@ -9,12 +9,11 @@ namespace UbiServices.Public
 
         public static JsonNode? GetPolicies(string userCountry, string userLocale)
         {
-            var client = new RestClient($"{URL_Profiles}{userCountry}?languageCode={userLocale}&contentFormat=plain");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}{userCountry}?languageCode={userLocale}&contentFormat=plain");
 
-            request.AddHeader("Ubi-AppId", AppID);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
     }
 }

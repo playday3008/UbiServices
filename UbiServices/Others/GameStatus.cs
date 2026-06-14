@@ -1,10 +1,5 @@
-﻿using System.Text.Json.Nodes;
-using RestSharp;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Net.Http;
+using System.Text.Json.Nodes;
 
 namespace UbiServices.Others
 {
@@ -13,10 +8,9 @@ namespace UbiServices.Others
         public static JsonNode? GetGameStatus(string AppId)
         {
             string URL = $"https://game-status-api.ubisoft.com/v1/instances?appIds={AppId}";
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
     }
 }

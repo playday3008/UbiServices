@@ -1,5 +1,5 @@
-﻿using System;
-using RestSharp;
+using System;
+using System.Net.Http;
 
 namespace UbiServices.Others
 {
@@ -13,19 +13,15 @@ namespace UbiServices.Others
         /// <returns>Byte Array or null</returns>
         public static byte[]? GetAvatar(string UserId, string size)
         {
-
-            var client = new RestClient($"https://ubisoft-avatars.akamaized.net/{UserId}/default_{size}_{size}.png");
-            var request = new RestRequest();
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"https://ubisoft-avatars.akamaized.net/{UserId}/default_{size}_{size}.png");
 
             try
             {
-                RestResponse response = client.GetAsync(request).Result;
-                if (response.Content != null)
-                {
-                    Console.WriteLine(response.StatusCode);
-                    return response.RawBytes;
-                }
-                return null;
+                using var response = Rest.Client.SendAsync(request).Result;
+                var bytes = response.Content.ReadAsByteArrayAsync().Result;
+                if (bytes.Length == 0) return null;
+                Console.WriteLine(response.StatusCode);
+                return bytes;
             }
             catch (Exception ex)
             {

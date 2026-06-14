@@ -1,160 +1,96 @@
 using System;
 using System.Net;
+using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using RestSharp;
 
 namespace UbiServices
 {
     internal class Rest
     {
+        public static HttpClient Client { get; } = new HttpClient();
+
         #region JsonNode
-        public static JsonNode? Put(RestClient client, RestRequest request)
-        {
-            try
-            {
-                Debug.WriteDebug(JsonSerializer.Serialize(request));
-                RestResponse response = client.PutAsync(request).Result;
-                Debug.WriteDebug(JsonSerializer.Serialize(response));
-                if (response.Content != null)
-                {
-                    Console.WriteLine(response.StatusCode);
-                    return JsonNode.Parse(response.Content);
-                }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error");
-                InternalEx.WriteEx(ex);
-                return null;
-            }
-        }
+        public static JsonNode? Put(HttpRequestMessage request) => Send(request, HttpMethod.Put);
+        public static JsonNode? Post(HttpRequestMessage request) => Send(request, HttpMethod.Post);
+        public static JsonNode? Get(HttpRequestMessage request) => Send(request, HttpMethod.Get);
 
-        public static JsonNode? Post(RestClient client, RestRequest request)
+        private static JsonNode? Send(HttpRequestMessage request, HttpMethod expectedMethod)
         {
-            try
-            {
-                Debug.WriteDebug(JsonSerializer.Serialize(request));
-                RestResponse response = client.PostAsync(request).Result;
-                Debug.WriteDebug(JsonSerializer.Serialize(response));
-                if (response.Content != null)
-                {
-                    Console.WriteLine(response.StatusCode);
-                    return JsonNode.Parse(response.Content);
-                }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error");
-                InternalEx.WriteEx(ex);
-                return null;
-            }
-        }
+            if (request.Method != expectedMethod)
+                throw new ArgumentException($"Expected {expectedMethod} but got {request.Method}", nameof(request));
 
-        public static JsonNode? Get(RestClient client, RestRequest request)
-        {
-            try
+            using (request)
             {
-                Debug.WriteDebug(JsonSerializer.Serialize(request));
-                RestResponse response = client.GetAsync(request).Result;
-                Debug.WriteDebug(JsonSerializer.Serialize(response));
-                if (response.Content != null)
+                try
                 {
+                    Debug.WriteDebug($"{request.Method} {request.RequestUri}");
+                    using var response = Client.SendAsync(request).Result;
+                    var content = response.Content.ReadAsStringAsync().Result;
+                    Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
                     Console.WriteLine(response.StatusCode);
-                    return JsonNode.Parse(response.Content);
+                    if (string.IsNullOrEmpty(content)) return null;
+                    return JsonNode.Parse(content);
                 }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error");
-                InternalEx.WriteEx(ex);
-                return null;
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error");
+                    InternalEx.WriteEx(ex);
+                    return null;
+                }
             }
         }
         #endregion
         #region T Class
-        public static T? Put<T>(RestClient client, RestRequest request) where T : class
-        {
-            try
-            {
-                Debug.WriteDebug(JsonSerializer.Serialize(request));
-                RestResponse response = client.PutAsync(request).Result;
-                Debug.WriteDebug(JsonSerializer.Serialize(response));
-                if (response.Content != null)
-                {
-                    Console.WriteLine(response.StatusCode);
-                    return JsonSerializer.Deserialize<T>(response.Content);
-                }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error");
-                InternalEx.WriteEx(ex);
-                return null;
-            }
-        }
+        public static T? Put<T>(HttpRequestMessage request) where T : class => Send<T>(request, HttpMethod.Put);
+        public static T? Post<T>(HttpRequestMessage request) where T : class => Send<T>(request, HttpMethod.Post);
+        public static T? Get<T>(HttpRequestMessage request) where T : class => Send<T>(request, HttpMethod.Get);
 
-        public static T? Post<T>(RestClient client, RestRequest request) where T : class
+        private static T? Send<T>(HttpRequestMessage request, HttpMethod expectedMethod) where T : class
         {
-            try
-            {
-                Debug.WriteDebug(JsonSerializer.Serialize(request));
-                RestResponse response = client.PostAsync(request).Result;
-                Debug.WriteDebug(JsonSerializer.Serialize(response));
-                if (response.Content != null)
-                {
-                    Console.WriteLine(response.StatusCode);
-                    return JsonSerializer.Deserialize<T>(response.Content);
-                }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error");
-                InternalEx.WriteEx(ex);
-                return null;
-            }
-        }
+            if (request.Method != expectedMethod)
+                throw new ArgumentException($"Expected {expectedMethod} but got {request.Method}", nameof(request));
 
-        public static T? Get<T>(RestClient client, RestRequest request) where T : class
-        {
-            try
+            using (request)
             {
-                Debug.WriteDebug(JsonSerializer.Serialize(request));
-                RestResponse response = client.GetAsync(request).Result;
-                Debug.WriteDebug(JsonSerializer.Serialize(response));
-                if (response.Content != null)
+                try
                 {
+                    Debug.WriteDebug($"{request.Method} {request.RequestUri}");
+                    using var response = Client.SendAsync(request).Result;
+                    var content = response.Content.ReadAsStringAsync().Result;
+                    Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
                     Console.WriteLine(response.StatusCode);
-                    return JsonSerializer.Deserialize<T>(response.Content);
+                    if (string.IsNullOrEmpty(content)) return null;
+                    return JsonSerializer.Deserialize<T>(content);
                 }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error");
-                InternalEx.WriteEx(ex);
-                return null;
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error");
+                    InternalEx.WriteEx(ex);
+                    return null;
+                }
             }
         }
         #endregion
         #region StatusCode
-        public static HttpStatusCode? Delete(RestClient client, RestRequest request)
+        public static HttpStatusCode? Delete(HttpRequestMessage request)
         {
-            try
+            if (request.Method != HttpMethod.Delete)
+                throw new ArgumentException($"Expected DELETE but got {request.Method}", nameof(request));
+
+            using (request)
             {
-                RestResponse response = client.DeleteAsync(request).Result;
-                return response.StatusCode;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error");
-                InternalEx.WriteEx(ex);
-                return null;
+                try
+                {
+                    using var response = Client.SendAsync(request).Result;
+                    return response.StatusCode;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error");
+                    InternalEx.WriteEx(ex);
+                    return null;
+                }
             }
         }
         #endregion

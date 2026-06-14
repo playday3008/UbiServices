@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Text.Json.Nodes;
-using RestSharp;
 
 namespace UbiServices.Store
 {
@@ -55,10 +55,9 @@ namespace UbiServices.Store
             }
 
             //Console.WriteLine(URL);
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
 
@@ -66,10 +65,9 @@ namespace UbiServices.Store
         public static JsonNode? GetUbisoftPlus()
         {
             string URL = $"https://public-ubiservices.ubi.com/v1/applications/global/webservices/ubisoftplus/vault/products?storefront=ie";
-            var client = new RestClient(URL);
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
     }
 }

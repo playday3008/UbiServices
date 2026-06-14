@@ -1,6 +1,7 @@
-﻿using System.Text.Json;
+using System.Net.Http;
+using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
-using RestSharp;
 
 namespace UbiServices.Public
 {
@@ -10,103 +11,95 @@ namespace UbiServices.Public
 
         public static JsonNode? GetConnections(string token, string sessionId)
         {
-            var client = new RestClient($"{URL_Profiles}/connections");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}/connections");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? BlockUser(string token, string sessionId, string ProfileId, string BlockedProfileId, string SpaceId)
         {
-            var client = new RestClient($"{URL_Profiles}/{ProfileId}/blocks");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Post, $"{URL_Profiles}/{ProfileId}/blocks");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            request.AddBody(JsonSerializer.Serialize(new
+            request.Content = new StringContent(JsonSerializer.Serialize(new
             {
                 spaceId = SpaceId,
                 profileId = BlockedProfileId
-            }));
-            return Rest.Post(client, request);
+            }), Encoding.UTF8, "application/json");
+            return Rest.Post(request);
         }
 
         public static JsonNode? GetAvatars(string token, string sessionId, string ProfileId)
         {
-            var client = new RestClient($"{URL_Profiles}/{ProfileId}/avatars");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}/{ProfileId}/avatars");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", "Ubi_v1 t=" + token);
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", "Ubi_v1 t=" + token);
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? GetEntitlements(string token, string sessionId)
         {
-            var client = new RestClient($"{URL_Profiles}/me/global/ubiconnect/entitlement/api/entitlements");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}/me/global/ubiconnect/entitlement/api/entitlements");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? GetMetaProgression(string token, string sessionId)
         {
-            var client = new RestClient($"{URL_Profiles}/me/global/ubiconnect/economy/api/metaprogression");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}/me/global/ubiconnect/economy/api/metaprogression");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? GetUnits(string token, string sessionId)
         {
-            var client = new RestClient($"{URL_Profiles}/me/global/ubiconnect/economy/api/units");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}/me/global/ubiconnect/economy/api/units");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? GetTransactions(string token, string sessionId)
         {
-            var client = new RestClient($"{URL_Profiles}/me/global/ubiconnect/economy/api/units/transactions");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}/me/global/ubiconnect/economy/api/units/transactions");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
 
         public static JsonNode? GetConsents(string token, string sessionId, string UserId)
         {
-            var client = new RestClient($"{URL_Profiles}/{UserId}/applications/oauth/clients/consents?offset=0&limit=50");
-            var request = new RestRequest();
+            var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}/{UserId}/applications/oauth/clients/consents?offset=0&limit=50");
 
-            request.AddHeader("Ubi-AppId", V3.AppID);
-            request.AddHeader("Authorization", $"Ubi_v1 t={token}");
-            request.AddHeader("Ubi-SessionId", sessionId);
+            request.Headers.TryAddWithoutValidation("Ubi-AppId", V3.AppID);
+            request.Headers.TryAddWithoutValidation("Authorization", $"Ubi_v1 t={token}");
+            request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
 
-            return Rest.Get(client, request);
+            return Rest.Get(request);
         }
     }
 }

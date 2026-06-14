@@ -10,6 +10,7 @@ public partial class V1
     public partial class Spaces
     {
         public static readonly string URL_V1Spaces = Urls.GetUrl("v1/spaces/");
+
         /// <summary>
         /// Get Space Info
         /// </summary>
@@ -31,8 +32,7 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetSpacesAsync"/>.</summary>
         [Obsolete("Use GetSpacesAsync instead")]
-        public static V1Spaces? GetSpaces(string SpaceId)
-            => GetSpacesAsync(SpaceId).GetAwaiter().GetResult();
+        public static V1Spaces? GetSpaces(string SpaceId) => GetSpacesAsync(SpaceId).GetAwaiter().GetResult();
         #endregion
     }
 }

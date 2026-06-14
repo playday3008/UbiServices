@@ -17,7 +17,13 @@ public class Products
     /// <param name="IsPC">Ubisoft or UplayPC</param>
     /// <param name="prodversion">Prod(Shop) Version</param>
     /// <returns>JObject or Null</returns>
-    public static async Task<JsonNode?> GetStoreFrontByProductsAsync(Enums.CountryCode countrycode, List<string> products, List<string> expands, bool IsPC = true, Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10)
+    public static async Task<JsonNode?> GetStoreFrontByProductsAsync(
+        Enums.CountryCode countrycode,
+        List<string> products,
+        List<string> expands,
+        bool IsPC = true,
+        Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10
+    )
     {
         string store;
         if (IsPC)
@@ -28,7 +34,8 @@ public class Products
         {
             store = "_ubisoft";
         }
-        string URL = $"https://store.ubi.com/s/{countrycode.ToString()}{store}/dw/shop/{prodversion.ToString()}/products/(";
+        string URL =
+            $"https://store.ubi.com/s/{countrycode.ToString()}{store}/dw/shop/{prodversion.ToString()}/products/(";
         string URL_End = ")?client_id=2a3b13e8-a80b-4795-853a-4cd52645919b";
 
         if (products.Count == 0)
@@ -61,11 +68,10 @@ public class Products
         return await Rest.GetAsync(request);
     }
 
-
-
     public static async Task<JsonNode?> GetUbisoftPlusAsync()
     {
-        string URL = $"https://public-ubiservices.ubi.com/v1/applications/global/webservices/ubisoftplus/vault/products?storefront=ie";
+        string URL =
+            $"https://public-ubiservices.ubi.com/v1/applications/global/webservices/ubisoftplus/vault/products?storefront=ie";
         var request = new HttpRequestMessage(HttpMethod.Get, URL);
 
         return await Rest.GetAsync(request);
@@ -74,12 +80,16 @@ public class Products
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="GetStoreFrontByProductsAsync"/>.</summary>
     [Obsolete("Use GetStoreFrontByProductsAsync instead")]
-    public static JsonNode? GetStoreFrontByProducts(Enums.CountryCode countrycode, List<string> products, List<string> expands, bool IsPC = true, Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10)
-        => GetStoreFrontByProductsAsync(countrycode, products, expands, IsPC, prodversion).GetAwaiter().GetResult();
+    public static JsonNode? GetStoreFrontByProducts(
+        Enums.CountryCode countrycode,
+        List<string> products,
+        List<string> expands,
+        bool IsPC = true,
+        Enums.StoreVersion prodversion = Enums.StoreVersion.v22_10
+    ) => GetStoreFrontByProductsAsync(countrycode, products, expands, IsPC, prodversion).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="GetUbisoftPlusAsync"/>.</summary>
     [Obsolete("Use GetUbisoftPlusAsync instead")]
-    public static JsonNode? GetUbisoftPlus()
-        => GetUbisoftPlusAsync().GetAwaiter().GetResult();
+    public static JsonNode? GetUbisoftPlus() => GetUbisoftPlusAsync().GetAwaiter().GetResult();
     #endregion
 }

@@ -34,12 +34,12 @@ public partial class V2
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="GetIPAsync"/>.</summary>
     [Obsolete("Use GetIPAsync instead")]
-    public static JsonNode? GetIP(string token, string sessionId)
-        => GetIPAsync(token, sessionId).GetAwaiter().GetResult();
+    public static JsonNode? GetIP(string token, string sessionId) =>
+        GetIPAsync(token, sessionId).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="GetFromIPAsync"/>.</summary>
     [Obsolete("Use GetFromIPAsync instead")]
-    public static JsonNode? GetFromIP(string token, string sessionId, string IP)
-        => GetFromIPAsync(token, sessionId, IP).GetAwaiter().GetResult();
+    public static JsonNode? GetFromIP(string token, string sessionId, string IP) =>
+        GetFromIPAsync(token, sessionId, IP).GetAwaiter().GetResult();
     #endregion
 }

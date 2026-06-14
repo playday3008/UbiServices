@@ -13,5 +13,4 @@ public class Urls
             return Local_Base + UrlEnd;
         return Public_Base + UrlEnd;
     }
-
 }

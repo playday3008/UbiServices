@@ -33,8 +33,8 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetSpaceBattlepassesAsync"/>.</summary>
         [Obsolete("Use GetSpaceBattlepassesAsync instead")]
-        public static JsonNode? GetSpaceBattlepasses(string SpaceId, string AuthTicket)
-            => GetSpaceBattlepassesAsync(SpaceId, AuthTicket).GetAwaiter().GetResult();
+        public static JsonNode? GetSpaceBattlepasses(string SpaceId, string AuthTicket) =>
+            GetSpaceBattlepassesAsync(SpaceId, AuthTicket).GetAwaiter().GetResult();
         #endregion
     }
 }

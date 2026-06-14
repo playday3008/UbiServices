@@ -38,10 +38,14 @@ public partial class V3
     /// <param name="UserId">User Id</param>
     /// <param name="fields">Fields Filter</param>
     /// <returns>JObject or Null</returns>
-    public static async Task<JsonNode?> GetUsersMeByIdAsync(string token, string sessionId, string UserId, List<string> fields)
+    public static async Task<JsonNode?> GetUsersMeByIdAsync(
+        string token,
+        string sessionId,
+        string UserId,
+        List<string> fields
+    )
     {
         string URL = $"{URL_Users}{UserId}";
-
 
         if (fields.Count == 0)
         {
@@ -82,10 +86,11 @@ public partial class V3
         request.Headers.TryAddWithoutValidation("Ubi-SessionId", sessionId);
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
 
-        request.Content = new StringContent(JsonSerializer.Serialize(new
-        {
-            email = EmailAddress
-        }), Encoding.UTF8, "application/json");
+        request.Content = new StringContent(
+            JsonSerializer.Serialize(new { email = EmailAddress }),
+            Encoding.UTF8,
+            "application/json"
+        );
         return await Rest.PostAsync(request);
     }
 
@@ -100,23 +105,37 @@ public partial class V3
     /// <param name="PreferredLanguage"></param>
     /// <param name="LegalOptinsKey"></param>
     /// <returns></returns>
-    public static async Task<JsonNode?> CreateAccountAsync(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
+    public static async Task<JsonNode?> CreateAccountAsync(
+        string EmailAddress,
+        string Password,
+        string DateOfBirth,
+        string NameOnPlatform,
+        string Country,
+        string PreferredLanguage,
+        string LegalOptinsKey
+    )
     {
         var request = new HttpRequestMessage(HttpMethod.Post, $"{URL_Users}validateCreation");
 
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
 
-        request.Content = new StringContent(JsonSerializer.Serialize(new
-        {
-            email = EmailAddress,
-            password = Password,
-            dateOfBirth = DateOfBirth,
-            nameOnPlatform = NameOnPlatform,
-            country = Country,
-            preferredLanguage = PreferredLanguage,
-            legalOptinsKey = LegalOptinsKey
-        }), Encoding.UTF8, "application/json");
+        request.Content = new StringContent(
+            JsonSerializer.Serialize(
+                new
+                {
+                    email = EmailAddress,
+                    password = Password,
+                    dateOfBirth = DateOfBirth,
+                    nameOnPlatform = NameOnPlatform,
+                    country = Country,
+                    preferredLanguage = PreferredLanguage,
+                    legalOptinsKey = LegalOptinsKey,
+                }
+            ),
+            Encoding.UTF8,
+            "application/json"
+        );
         return await Rest.PostAsync(request);
     }
 
@@ -127,31 +146,45 @@ public partial class V3
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
 
-        request.Content = new StringContent(JsonSerializer.Serialize(new
-        {
-            email = EmailAddress,
-            activationKey = ActivationKey
-        }), Encoding.UTF8, "application/json");
+        request.Content = new StringContent(
+            JsonSerializer.Serialize(new { email = EmailAddress, activationKey = ActivationKey }),
+            Encoding.UTF8,
+            "application/json"
+        );
         return await Rest.PostAsync(request);
     }
 
-    public static async Task<JsonNode?> CreateAccountAfterValidatedAsync(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
+    public static async Task<JsonNode?> CreateAccountAfterValidatedAsync(
+        string EmailAddress,
+        string Password,
+        string DateOfBirth,
+        string NameOnPlatform,
+        string Country,
+        string PreferredLanguage,
+        string LegalOptinsKey
+    )
     {
         var request = new HttpRequestMessage(HttpMethod.Post, URL_Users.Remove(URL_Users.Length - 1));
 
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
 
-        request.Content = new StringContent(JsonSerializer.Serialize(new
-        {
-            email = EmailAddress,
-            password = Password,
-            dateOfBirth = DateOfBirth,
-            nameOnPlatform = NameOnPlatform,
-            country = Country,
-            preferredLanguage = PreferredLanguage,
-            legalOptinsKey = LegalOptinsKey
-        }), Encoding.UTF8, "application/json");
+        request.Content = new StringContent(
+            JsonSerializer.Serialize(
+                new
+                {
+                    email = EmailAddress,
+                    password = Password,
+                    dateOfBirth = DateOfBirth,
+                    nameOnPlatform = NameOnPlatform,
+                    country = Country,
+                    preferredLanguage = PreferredLanguage,
+                    legalOptinsKey = LegalOptinsKey,
+                }
+            ),
+            Encoding.UTF8,
+            "application/json"
+        );
         return await Rest.PostAsync(request);
     }
 
@@ -180,47 +213,83 @@ public partial class V3
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="GetUsersMeAsync"/>.</summary>
     [Obsolete("Use GetUsersMeAsync instead")]
-    public static UsersMe? GetUsersMe(string token, string sessionId)
-        => GetUsersMeAsync(token, sessionId).GetAwaiter().GetResult();
+    public static UsersMe? GetUsersMe(string token, string sessionId) =>
+        GetUsersMeAsync(token, sessionId).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="GetUsersMeByIdAsync"/>.</summary>
     [Obsolete("Use GetUsersMeByIdAsync instead")]
-    public static JsonNode? GetUsersMeById(string token, string sessionId, string UserId, List<string> fields)
-        => GetUsersMeByIdAsync(token, sessionId, UserId, fields).GetAwaiter().GetResult();
+    public static JsonNode? GetUsersMeById(string token, string sessionId, string UserId, List<string> fields) =>
+        GetUsersMeByIdAsync(token, sessionId, UserId, fields).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="GetRoamingProfilesAsync"/>.</summary>
     [Obsolete("Use GetRoamingProfilesAsync instead")]
-    public static JsonNode? GetRoamingProfiles(string token, string sessionId, string spaceId)
-        => GetRoamingProfilesAsync(token, sessionId, spaceId).GetAwaiter().GetResult();
+    public static JsonNode? GetRoamingProfiles(string token, string sessionId, string spaceId) =>
+        GetRoamingProfilesAsync(token, sessionId, spaceId).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="ResetPasswordAsync"/>.</summary>
     [Obsolete("Use ResetPasswordAsync instead")]
-    public static JsonNode? ResetPassword(string token, string sessionId, string EmailAddress)
-        => ResetPasswordAsync(token, sessionId, EmailAddress).GetAwaiter().GetResult();
+    public static JsonNode? ResetPassword(string token, string sessionId, string EmailAddress) =>
+        ResetPasswordAsync(token, sessionId, EmailAddress).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="CreateAccountAsync"/>.</summary>
     [Obsolete("Use CreateAccountAsync instead")]
-    public static JsonNode? CreateAccount(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
-        => CreateAccountAsync(EmailAddress, Password, DateOfBirth, NameOnPlatform, Country, PreferredLanguage, LegalOptinsKey).GetAwaiter().GetResult();
+    public static JsonNode? CreateAccount(
+        string EmailAddress,
+        string Password,
+        string DateOfBirth,
+        string NameOnPlatform,
+        string Country,
+        string PreferredLanguage,
+        string LegalOptinsKey
+    ) =>
+        CreateAccountAsync(
+                EmailAddress,
+                Password,
+                DateOfBirth,
+                NameOnPlatform,
+                Country,
+                PreferredLanguage,
+                LegalOptinsKey
+            )
+            .GetAwaiter()
+            .GetResult();
 
     /// <summary>See <see cref="ActivateAccountAsync"/>.</summary>
     [Obsolete("Use ActivateAccountAsync instead")]
-    public static JsonNode? ActivateAccount(string EmailAddress, string ActivationKey)
-        => ActivateAccountAsync(EmailAddress, ActivationKey).GetAwaiter().GetResult();
+    public static JsonNode? ActivateAccount(string EmailAddress, string ActivationKey) =>
+        ActivateAccountAsync(EmailAddress, ActivationKey).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="CreateAccountAfterValidatedAsync"/>.</summary>
     [Obsolete("Use CreateAccountAfterValidatedAsync instead")]
-    public static JsonNode? CreateAccountAfterValidated(string EmailAddress, string Password, string DateOfBirth, string NameOnPlatform, string Country, string PreferredLanguage, string LegalOptinsKey)
-        => CreateAccountAfterValidatedAsync(EmailAddress, Password, DateOfBirth, NameOnPlatform, Country, PreferredLanguage, LegalOptinsKey).GetAwaiter().GetResult();
+    public static JsonNode? CreateAccountAfterValidated(
+        string EmailAddress,
+        string Password,
+        string DateOfBirth,
+        string NameOnPlatform,
+        string Country,
+        string PreferredLanguage,
+        string LegalOptinsKey
+    ) =>
+        CreateAccountAfterValidatedAsync(
+                EmailAddress,
+                Password,
+                DateOfBirth,
+                NameOnPlatform,
+                Country,
+                PreferredLanguage,
+                LegalOptinsKey
+            )
+            .GetAwaiter()
+            .GetResult();
 
     /// <summary>See <see cref="GetProfilesAsync"/>.</summary>
     [Obsolete("Use GetProfilesAsync instead")]
-    public static JsonNode? GetProfiles(string token, string sessionId, string UserId)
-        => GetProfilesAsync(token, sessionId, UserId).GetAwaiter().GetResult();
+    public static JsonNode? GetProfiles(string token, string sessionId, string UserId) =>
+        GetProfilesAsync(token, sessionId, UserId).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="GetInitialProfilesAsync"/>.</summary>
     [Obsolete("Use GetInitialProfilesAsync instead")]
-    public static JsonNode? GetInitialProfiles(string token, string sessionId, string UserId)
-        => GetInitialProfilesAsync(token, sessionId, UserId).GetAwaiter().GetResult();
+    public static JsonNode? GetInitialProfiles(string token, string sessionId, string UserId) =>
+        GetInitialProfilesAsync(token, sessionId, UserId).GetAwaiter().GetResult();
     #endregion
 }

@@ -31,8 +31,8 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetSpaceActionsAsync"/>.</summary>
         [Obsolete("Use GetSpaceActionsAsync instead")]
-        public static JsonNode? GetSpaceActions(string SpaceId)
-            => GetSpaceActionsAsync(SpaceId).GetAwaiter().GetResult();
+        public static JsonNode? GetSpaceActions(string SpaceId) =>
+            GetSpaceActionsAsync(SpaceId).GetAwaiter().GetResult();
         #endregion
     }
 }

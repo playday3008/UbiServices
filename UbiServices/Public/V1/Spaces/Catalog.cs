@@ -18,7 +18,13 @@ public partial class V1
         /// <param name="offset">Offset where to start from</param>
         /// <param name="limit">Limited number of category</param>
         /// <returns>CatalogRoot or Null</returns>
-        public static async Task<CatalogRoot?> GetCatalogAsync(string token, string sessionId, bool defaultOnly = true, uint offset = 0, uint limit = 100)
+        public static async Task<CatalogRoot?> GetCatalogAsync(
+            string token,
+            string sessionId,
+            bool defaultOnly = true,
+            uint offset = 0,
+            uint limit = 100
+        )
         {
             if (!Validations.IdValidation(sessionId))
                 return null;
@@ -41,8 +47,13 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetCatalogAsync"/>.</summary>
         [Obsolete("Use GetCatalogAsync instead")]
-        public static CatalogRoot? GetCatalog(string token, string sessionId, bool defaultOnly = true, uint offset = 0, uint limit = 100)
-            => GetCatalogAsync(token, sessionId, defaultOnly, offset, limit).GetAwaiter().GetResult();
+        public static CatalogRoot? GetCatalog(
+            string token,
+            string sessionId,
+            bool defaultOnly = true,
+            uint offset = 0,
+            uint limit = 100
+        ) => GetCatalogAsync(token, sessionId, defaultOnly, offset, limit).GetAwaiter().GetResult();
         #endregion
     }
 }

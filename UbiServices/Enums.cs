@@ -6,38 +6,134 @@ public class Enums
 {
     public Dictionary<string, List<string>> CurrencyToCountry = new()
     {
-        { "ARS", new() { "br"} },
-        { "AUD", new() {"anz"} },
-        { "BRL", new() {"br"} },
-        { "CAD", new() {"ca"} },
-        { "CLP", new() {"br"} },
-        { "CNY", new() {"cn"} },
-        { "COP", new() {"br"} },
-        { "CRC", new() {"br"} },
-        { "CZK", new() {"eu"} },
-        { "DKK", new() {"eu"} },
-        { "EUR", new() {"eu", "ie", "fr", "de", "es", "at", "it", "nl"} },
-        { "GBP", new() {"uk"} },
-        { "HKD", new() {"sea"} },
-        { "HUF", new() {"eu"} },
-        { "IDR", new() {"sea"} },
-        { "JPY", new() {"jp"} },
-        { "KRW", new() {"kr"} },
-        { "MXN", new() {"br"} },
-        { "MYR", new() {"sea"} },
-        { "NOK", new() {"ie"} },
-        { "NZD", new() {"anz"} },
-        { "PEN", new() {"br"} },
-        { "PHP", new() {"sea"} },
-        { "PLN", new() {"eu"} },
-        { "RUB", new() {"ru"} },
-        { "SEK", new() {"eu"} },
-        { "SGD", new() {"sea"} },
-        { "THB", new() {"sea"} },
-        { "TRY", new() {"tr"} },
-        { "TWD", new() {"sea"} },
-        { "USD", new() {"br", "ie", "sea", "us"} },
-        { "UYU", new() {"br"} }
+        {
+            "ARS",
+            new() { "br" }
+        },
+        {
+            "AUD",
+            new() { "anz" }
+        },
+        {
+            "BRL",
+            new() { "br" }
+        },
+        {
+            "CAD",
+            new() { "ca" }
+        },
+        {
+            "CLP",
+            new() { "br" }
+        },
+        {
+            "CNY",
+            new() { "cn" }
+        },
+        {
+            "COP",
+            new() { "br" }
+        },
+        {
+            "CRC",
+            new() { "br" }
+        },
+        {
+            "CZK",
+            new() { "eu" }
+        },
+        {
+            "DKK",
+            new() { "eu" }
+        },
+        {
+            "EUR",
+            new() { "eu", "ie", "fr", "de", "es", "at", "it", "nl" }
+        },
+        {
+            "GBP",
+            new() { "uk" }
+        },
+        {
+            "HKD",
+            new() { "sea" }
+        },
+        {
+            "HUF",
+            new() { "eu" }
+        },
+        {
+            "IDR",
+            new() { "sea" }
+        },
+        {
+            "JPY",
+            new() { "jp" }
+        },
+        {
+            "KRW",
+            new() { "kr" }
+        },
+        {
+            "MXN",
+            new() { "br" }
+        },
+        {
+            "MYR",
+            new() { "sea" }
+        },
+        {
+            "NOK",
+            new() { "ie" }
+        },
+        {
+            "NZD",
+            new() { "anz" }
+        },
+        {
+            "PEN",
+            new() { "br" }
+        },
+        {
+            "PHP",
+            new() { "sea" }
+        },
+        {
+            "PLN",
+            new() { "eu" }
+        },
+        {
+            "RUB",
+            new() { "ru" }
+        },
+        {
+            "SEK",
+            new() { "eu" }
+        },
+        {
+            "SGD",
+            new() { "sea" }
+        },
+        {
+            "THB",
+            new() { "sea" }
+        },
+        {
+            "TRY",
+            new() { "tr" }
+        },
+        {
+            "TWD",
+            new() { "sea" }
+        },
+        {
+            "USD",
+            new() { "br", "ie", "sea", "us" }
+        },
+        {
+            "UYU",
+            new() { "br" }
+        },
     };
 
     public enum CountryCode
@@ -60,7 +156,7 @@ public class Enums
         sea,
         tr,
         uk,
-        us
+        us,
     }
 
     public enum LocaleCode
@@ -93,7 +189,7 @@ public class Enums
         sv_SE,
         th_TH,
         tr_TR,
-        uk_UA
+        uk_UA,
     }
 
     public enum StoreVersion
@@ -131,7 +227,7 @@ public class Enums
         v22_4,
         v22_6,
         v22_8,
-        v22_10
+        v22_10,
     }
 
     public enum StoreCurrency
@@ -167,6 +263,6 @@ public class Enums
         TRY,
         TWD,
         USD,
-        UYU
+        UYU,
     }
 }

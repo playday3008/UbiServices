@@ -18,7 +18,6 @@ public class GameStatus
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="GetGameStatusAsync"/>.</summary>
     [Obsolete("Use GetGameStatusAsync instead")]
-    public static JsonNode? GetGameStatus(string AppId)
-        => GetGameStatusAsync(AppId).GetAwaiter().GetResult();
+    public static JsonNode? GetGameStatus(string AppId) => GetGameStatusAsync(AppId).GetAwaiter().GetResult();
     #endregion
 }

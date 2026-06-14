@@ -32,8 +32,8 @@ public partial class V2
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetApplicationsAsync"/>.</summary>
         [Obsolete("Use GetApplicationsAsync instead")]
-        public static V2Applications? GetApplications(string ApplicationId)
-            => GetApplicationsAsync(ApplicationId).GetAwaiter().GetResult();
+        public static V2Applications? GetApplications(string ApplicationId) =>
+            GetApplicationsAsync(ApplicationId).GetAwaiter().GetResult();
         #endregion
     }
 }

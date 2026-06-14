@@ -31,8 +31,8 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetSpaceSandboxAsync"/>.</summary>
         [Obsolete("Use GetSpaceSandboxAsync instead")]
-        public static JsonNode? GetSpaceSandbox(string SpaceId)
-            => GetSpaceSandboxAsync(SpaceId).GetAwaiter().GetResult();
+        public static JsonNode? GetSpaceSandbox(string SpaceId) =>
+            GetSpaceSandboxAsync(SpaceId).GetAwaiter().GetResult();
         #endregion
     }
 }

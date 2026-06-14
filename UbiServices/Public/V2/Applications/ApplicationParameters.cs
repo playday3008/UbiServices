@@ -30,8 +30,8 @@ public partial class V2
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetApplicationParametersAsync"/>.</summary>
         [Obsolete("Use GetApplicationParametersAsync instead")]
-        public static JsonNode? GetApplicationParameters(string ApplicationId)
-            => GetApplicationParametersAsync(ApplicationId).GetAwaiter().GetResult();
+        public static JsonNode? GetApplicationParameters(string ApplicationId) =>
+            GetApplicationParametersAsync(ApplicationId).GetAwaiter().GetResult();
         #endregion
     }
 }

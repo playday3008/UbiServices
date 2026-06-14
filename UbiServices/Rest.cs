@@ -13,7 +13,9 @@ internal class Rest
 
     #region JsonNode
     public static Task<JsonNode?> PutAsync(HttpRequestMessage request) => SendAsync(request, HttpMethod.Put);
+
     public static Task<JsonNode?> PostAsync(HttpRequestMessage request) => SendAsync(request, HttpMethod.Post);
+
     public static Task<JsonNode?> GetAsync(HttpRequestMessage request) => SendAsync(request, HttpMethod.Get);
 
     private static async Task<JsonNode?> SendAsync(HttpRequestMessage request, HttpMethod expectedMethod)
@@ -30,7 +32,8 @@ internal class Rest
                 var content = await response.Content.ReadAsStringAsync();
                 Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
                 Console.WriteLine(response.StatusCode);
-                if (string.IsNullOrEmpty(content)) return null;
+                if (string.IsNullOrEmpty(content))
+                    return null;
                 return JsonNode.Parse(content);
             }
             catch (Exception ex)
@@ -43,11 +46,17 @@ internal class Rest
     }
     #endregion
     #region T Class
-    public static Task<T?> PutAsync<T>(HttpRequestMessage request) where T : class => SendAsync<T>(request, HttpMethod.Put);
-    public static Task<T?> PostAsync<T>(HttpRequestMessage request) where T : class => SendAsync<T>(request, HttpMethod.Post);
-    public static Task<T?> GetAsync<T>(HttpRequestMessage request) where T : class => SendAsync<T>(request, HttpMethod.Get);
+    public static Task<T?> PutAsync<T>(HttpRequestMessage request)
+        where T : class => SendAsync<T>(request, HttpMethod.Put);
 
-    private static async Task<T?> SendAsync<T>(HttpRequestMessage request, HttpMethod expectedMethod) where T : class
+    public static Task<T?> PostAsync<T>(HttpRequestMessage request)
+        where T : class => SendAsync<T>(request, HttpMethod.Post);
+
+    public static Task<T?> GetAsync<T>(HttpRequestMessage request)
+        where T : class => SendAsync<T>(request, HttpMethod.Get);
+
+    private static async Task<T?> SendAsync<T>(HttpRequestMessage request, HttpMethod expectedMethod)
+        where T : class
     {
         if (request.Method != expectedMethod)
             throw new ArgumentException($"Expected {expectedMethod} but got {request.Method}", nameof(request));
@@ -61,7 +70,8 @@ internal class Rest
                 var content = await response.Content.ReadAsStringAsync();
                 Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
                 Console.WriteLine(response.StatusCode);
-                if (string.IsNullOrEmpty(content)) return null;
+                if (string.IsNullOrEmpty(content))
+                    return null;
                 return JsonSerializer.Deserialize<T>(content);
             }
             catch (Exception ex)

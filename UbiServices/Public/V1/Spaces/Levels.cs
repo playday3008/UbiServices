@@ -50,13 +50,13 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetLevelAsync"/>.</summary>
         [Obsolete("Use GetLevelAsync instead")]
-        public static JsonNode? GetLevel(string ticket, string level)
-            => GetLevelAsync(ticket, level).GetAwaiter().GetResult();
+        public static JsonNode? GetLevel(string ticket, string level) =>
+            GetLevelAsync(ticket, level).GetAwaiter().GetResult();
 
         /// <summary>See <see cref="GetLevelsAsync"/>.</summary>
         [Obsolete("Use GetLevelsAsync instead")]
-        public static JsonNode? GetLevels(string ticket, List<string> levels)
-            => GetLevelsAsync(ticket, levels).GetAwaiter().GetResult();
+        public static JsonNode? GetLevels(string ticket, List<string> levels) =>
+            GetLevelsAsync(ticket, levels).GetAwaiter().GetResult();
         #endregion
     }
 }

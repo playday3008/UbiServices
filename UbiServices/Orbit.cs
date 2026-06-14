@@ -16,7 +16,8 @@ public class Orbit
             using var response = await Rest.Client.SendAsync(request);
             var content = await response.Content.ReadAsStringAsync();
             Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
-            if (string.IsNullOrEmpty(content)) return null;
+            if (string.IsNullOrEmpty(content))
+                return null;
             return content;
         }
         catch (Exception ex)
@@ -37,7 +38,8 @@ public class Orbit
             using var response = await Rest.Client.SendAsync(request);
             var content = await response.Content.ReadAsStringAsync();
             Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
-            if (string.IsNullOrEmpty(content)) return null;
+            if (string.IsNullOrEmpty(content))
+                return null;
             Console.WriteLine(response.StatusCode);
             return content;
         }
@@ -59,7 +61,8 @@ public class Orbit
             using var response = await Rest.Client.SendAsync(request);
             var content = await response.Content.ReadAsStringAsync();
             Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
-            if (string.IsNullOrEmpty(content)) return null;
+            if (string.IsNullOrEmpty(content))
+                return null;
             return content;
         }
         catch (Exception ex)
@@ -80,7 +83,8 @@ public class Orbit
             using var response = await Rest.Client.SendAsync(request);
             var content = await response.Content.ReadAsStringAsync();
             Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {content}");
-            if (string.IsNullOrEmpty(content)) return null;
+            if (string.IsNullOrEmpty(content))
+                return null;
             return content;
         }
         catch (Exception ex)
@@ -99,9 +103,12 @@ public class Orbit
         try
         {
             using var response = await Rest.Client.SendAsync(request);
-            Debug.WriteDebug($"{(int)response.StatusCode} {response.StatusCode} {response.Content.Headers.ContentLength ?? 0} bytes");
+            Debug.WriteDebug(
+                $"{(int)response.StatusCode} {response.StatusCode} {response.Content.Headers.ContentLength ?? 0} bytes"
+            );
             var bytes = await response.Content.ReadAsByteArrayAsync();
-            if (bytes.Length == 0) return null;
+            if (bytes.Length == 0)
+                return null;
             return bytes;
         }
         catch (Exception ex)
@@ -115,27 +122,24 @@ public class Orbit
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="GetFreeGameConfigsAsync"/>.</summary>
     [Obsolete("Use GetFreeGameConfigsAsync instead")]
-    public static string? GetFreeGameConfigs(int someId = 0580)
-        => GetFreeGameConfigsAsync(someId).GetAwaiter().GetResult();
+    public static string? GetFreeGameConfigs(int someId = 0580) =>
+        GetFreeGameConfigsAsync(someId).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="TestInternetAsync"/>.</summary>
     [Obsolete("Use TestInternetAsync instead")]
-    public static string? TestInternet()
-        => TestInternetAsync().GetAwaiter().GetResult();
+    public static string? TestInternet() => TestInternetAsync().GetAwaiter().GetResult();
 
     /// <summary>See <see cref="LatestFreeGamesAsync"/>.</summary>
     [Obsolete("Use LatestFreeGamesAsync instead")]
-    public static string? LatestFreeGames()
-        => LatestFreeGamesAsync().GetAwaiter().GetResult();
+    public static string? LatestFreeGames() => LatestFreeGamesAsync().GetAwaiter().GetResult();
 
     /// <summary>See <see cref="GetPromoConfigAsync"/>.</summary>
     [Obsolete("Use GetPromoConfigAsync instead")]
-    public static string? GetPromoConfig()
-        => GetPromoConfigAsync().GetAwaiter().GetResult();
+    public static string? GetPromoConfig() => GetPromoConfigAsync().GetAwaiter().GetResult();
 
     /// <summary>See <see cref="GetPatchesAsync"/>.</summary>
     [Obsolete("Use GetPatchesAsync instead")]
-    public static byte[]? GetPatches(string version, string file)
-        => GetPatchesAsync(version, file).GetAwaiter().GetResult();
+    public static byte[]? GetPatches(string version, string file) =>
+        GetPatchesAsync(version, file).GetAwaiter().GetResult();
     #endregion
 }

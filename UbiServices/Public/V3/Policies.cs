@@ -11,7 +11,10 @@ public partial class V3
 
     public static async Task<JsonNode?> GetPoliciesAsync(string userCountry, string userLocale)
     {
-        var request = new HttpRequestMessage(HttpMethod.Get, $"{URL_Profiles}{userCountry}?languageCode={userLocale}&contentFormat=plain");
+        var request = new HttpRequestMessage(
+            HttpMethod.Get,
+            $"{URL_Profiles}{userCountry}?languageCode={userLocale}&contentFormat=plain"
+        );
 
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
 
@@ -21,7 +24,7 @@ public partial class V3
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="GetPoliciesAsync"/>.</summary>
     [Obsolete("Use GetPoliciesAsync instead")]
-    public static JsonNode? GetPolicies(string userCountry, string userLocale)
-        => GetPoliciesAsync(userCountry, userLocale).GetAwaiter().GetResult();
+    public static JsonNode? GetPolicies(string userCountry, string userLocale) =>
+        GetPoliciesAsync(userCountry, userLocale).GetAwaiter().GetResult();
     #endregion
 }

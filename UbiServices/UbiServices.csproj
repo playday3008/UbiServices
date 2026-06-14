@@ -1,48 +1,46 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <SignAssembly Condition="Exists('$(MSBuildProjectDirectory)/../Sign.snk')">True</SignAssembly>
+    <AssemblyOriginatorKeyFile Condition="Exists('$(MSBuildProjectDirectory)/../Sign.snk')">../Sign.snk</AssemblyOriginatorKeyFile>
+    <Company>UplayDB</Company>
+    <Authors>UplayDB,SlejmUr</Authors>
+    <Description>C# Lib to Communicate Uplay API</Description>
+    <Copyright>Copyright © UplayDB Team</Copyright>
+    <PackageProjectUrl>https://github.com/UplayDB/UbiServices</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/UplayDB/UbiServices</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>uplay,ubisoft,api,ubiservice</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Title>$(AssemblyName)</Title>
+    <PackageReleaseNotes>Check changelog.txt</PackageReleaseNotes>
+    <DebugType>embedded</DebugType>
+    <Version>24.09.08.0</Version>
+  </PropertyGroup>
 
-    <PropertyGroup>
-        <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
-        <ImplicitUsings>disable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-        <LangVersion>latest</LangVersion>
-        <SignAssembly Condition="Exists('$(MSBuildProjectDirectory)/../Sign.snk')">True</SignAssembly>
-        <AssemblyOriginatorKeyFile Condition="Exists('$(MSBuildProjectDirectory)/../Sign.snk')">../Sign.snk</AssemblyOriginatorKeyFile>
-        <Company>UplayDB</Company>
-        <Authors>UplayDB,SlejmUr</Authors>
-        <Description>C# Lib to Communicate Uplay API</Description>
-        <Copyright>Copyright © UplayDB Team</Copyright>
-        <PackageProjectUrl>https://github.com/UplayDB/UbiServices</PackageProjectUrl>
-        <RepositoryUrl>https://github.com/UplayDB/UbiServices</RepositoryUrl>
-        <RepositoryType>git</RepositoryType>
-        <PackageTags>uplay,ubisoft,api,ubiservice</PackageTags>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
-        <PackageLicenseFile>LICENSE</PackageLicenseFile>
-        <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-        <Title>$(AssemblyName)</Title>
-        <PackageReleaseNotes>Check changelog.txt</PackageReleaseNotes>
-        <DebugType>embedded</DebugType>
-        <Version>24.09.08.0</Version>
-    </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\changelog.txt">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
 
-    <ItemGroup>
-        <EmbeddedResource Include="..\changelog.txt">
-            <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-        </EmbeddedResource>
-    </ItemGroup>
+  <ItemGroup>
+    <None Include="..\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
 
-    <ItemGroup>
-        <None Include="..\LICENSE">
-            <Pack>True</Pack>
-            <PackagePath>\</PackagePath>
-        </None>
-        <None Include="..\README.md">
-            <Pack>True</Pack>
-            <PackagePath>\</PackagePath>
-        </None>
-    </ItemGroup>
-
-    <ItemGroup>
-        <PackageReference Include="System.Text.Json" Version="10.0.9" />
-    </ItemGroup>
-
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="10.0.9" />
+  </ItemGroup>
 </Project>

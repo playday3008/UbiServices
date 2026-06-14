@@ -10,6 +10,7 @@ public partial class V1
     public partial class Applications
     {
         public static readonly string URL_V1Applications = Urls.GetUrl("v1/applications/");
+
         /// <summary>
         /// Get Application Info
         /// </summary>
@@ -31,8 +32,8 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetApplicationsAsync"/>.</summary>
         [Obsolete("Use GetApplicationsAsync instead")]
-        public static V1Applications? GetApplications(string ApplicationId)
-            => GetApplicationsAsync(ApplicationId).GetAwaiter().GetResult();
+        public static V1Applications? GetApplications(string ApplicationId) =>
+            GetApplicationsAsync(ApplicationId).GetAwaiter().GetResult();
         #endregion
     }
 }

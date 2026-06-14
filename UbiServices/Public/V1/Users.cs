@@ -8,6 +8,7 @@ namespace UbiServices.Public;
 public partial class V1
 {
     public static readonly string URL_UsersMe = Urls.GetUrl("v1/users/me");
+
     /// <summary>
     /// Get User stuff from Ubi
     /// </summary>
@@ -28,7 +29,7 @@ public partial class V1
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="GetUsersMeAsync"/>.</summary>
     [Obsolete("Use GetUsersMeAsync instead")]
-    public static v2UserMe? GetUsersMe(string token, string sessionId)
-        => GetUsersMeAsync(token, sessionId).GetAwaiter().GetResult();
+    public static v2UserMe? GetUsersMe(string token, string sessionId) =>
+        GetUsersMeAsync(token, sessionId).GetAwaiter().GetResult();
     #endregion
 }

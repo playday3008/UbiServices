@@ -37,8 +37,8 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetSpaceParametersAsync"/>.</summary>
         [Obsolete("Use GetSpaceParametersAsync instead")]
-        public static JsonNode? GetSpaceParameters(string SpaceId, string ParameterGroup = "")
-            => GetSpaceParametersAsync(SpaceId, ParameterGroup).GetAwaiter().GetResult();
+        public static JsonNode? GetSpaceParameters(string SpaceId, string ParameterGroup = "") =>
+            GetSpaceParametersAsync(SpaceId, ParameterGroup).GetAwaiter().GetResult();
         #endregion
     }
 }

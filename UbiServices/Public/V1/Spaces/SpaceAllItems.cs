@@ -16,7 +16,11 @@ public partial class V1
         /// <param name="AuthTicket"></param>
         /// <param name="LocaleCode"></param>
         /// <returns>JObject or Null</returns>
-        public static async Task<JsonNode?> GetSpaceAllItemsAsync(string SpaceId, string AuthTicket, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
+        public static async Task<JsonNode?> GetSpaceAllItemsAsync(
+            string SpaceId,
+            string AuthTicket,
+            Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US
+        )
         {
             if (!Validations.IdValidation(SpaceId))
                 return null;
@@ -35,8 +39,11 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetSpaceAllItemsAsync"/>.</summary>
         [Obsolete("Use GetSpaceAllItemsAsync instead")]
-        public static JsonNode? GetSpaceAllItems(string SpaceId, string AuthTicket, Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US)
-            => GetSpaceAllItemsAsync(SpaceId, AuthTicket, LocaleCode).GetAwaiter().GetResult();
+        public static JsonNode? GetSpaceAllItems(
+            string SpaceId,
+            string AuthTicket,
+            Enums.LocaleCode LocaleCode = Enums.LocaleCode.en_US
+        ) => GetSpaceAllItemsAsync(SpaceId, AuthTicket, LocaleCode).GetAwaiter().GetResult();
         #endregion
     }
 }

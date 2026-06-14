@@ -23,8 +23,7 @@ public partial class V1
         #region Deprecated Sync Wrappers
         /// <summary>See <see cref="GetGamesAsync"/>.</summary>
         [Obsolete("Use GetGamesAsync instead")]
-        public static JsonNode? GetGames(string ticket)
-            => GetGamesAsync(ticket).GetAwaiter().GetResult();
+        public static JsonNode? GetGames(string ticket) => GetGamesAsync(ticket).GetAwaiter().GetResult();
         #endregion
     }
 }

@@ -6,6 +6,7 @@ namespace UbiServices;
 public class Debug
 {
     public static bool isDebug = false;
+
     public static void PWDebug(object? obj)
     {
         if (isDebug && obj != null)
@@ -14,6 +15,7 @@ public class Debug
             WriteDebug(obj.ToString()!);
         }
     }
+
     public static void PWDebug(object? obj, string logname)
     {
         if (isDebug && obj != null)
@@ -22,6 +24,7 @@ public class Debug
             WriteDebug(obj.ToString()!, logname);
         }
     }
+
     public static void PrintDebug(object obj)
     {
         if (isDebug)
@@ -45,6 +48,7 @@ public class Debug
             File.WriteAllBytes(logname, bytes);
         }
     }
+
     public static void WriteText(string text, string logname = "debug_services.txt")
     {
         if (isDebug)

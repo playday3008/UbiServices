@@ -13,13 +13,17 @@ public class Asset
     /// <returns></returns>
     public static async Task<byte[]?> GetAssetAsync(string asset)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Get, $"https://ubistatic3-a.akamaihd.net/orbit/uplay_launcher_3_0/assets/{asset}");
+        using var request = new HttpRequestMessage(
+            HttpMethod.Get,
+            $"https://ubistatic3-a.akamaihd.net/orbit/uplay_launcher_3_0/assets/{asset}"
+        );
 
         try
         {
             using var response = await Rest.Client.SendAsync(request);
             var bytes = await response.Content.ReadAsByteArrayAsync();
-            if (bytes.Length == 0) return null;
+            if (bytes.Length == 0)
+                return null;
             Console.WriteLine(response.StatusCode);
             return bytes;
         }
@@ -38,13 +42,17 @@ public class Asset
     /// <returns></returns>
     public static async Task<byte[]?> GetAssetPathAsync(string assetpath)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Get, $"https://ubistatic3-a.akamaihd.net/orbit/uplay_launcher_3_0/{assetpath}");
+        using var request = new HttpRequestMessage(
+            HttpMethod.Get,
+            $"https://ubistatic3-a.akamaihd.net/orbit/uplay_launcher_3_0/{assetpath}"
+        );
 
         try
         {
             using var response = await Rest.Client.SendAsync(request);
             var bytes = await response.Content.ReadAsByteArrayAsync();
-            if (bytes.Length == 0) return null;
+            if (bytes.Length == 0)
+                return null;
             Console.WriteLine(response.StatusCode);
             return bytes;
         }
@@ -59,12 +67,10 @@ public class Asset
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="GetAssetAsync"/>.</summary>
     [Obsolete("Use GetAssetAsync instead")]
-    public static byte[]? GetAsset(string asset)
-        => GetAssetAsync(asset).GetAwaiter().GetResult();
+    public static byte[]? GetAsset(string asset) => GetAssetAsync(asset).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="GetAssetPathAsync"/>.</summary>
     [Obsolete("Use GetAssetPathAsync instead")]
-    public static byte[]? GetAssetPath(string assetpath)
-        => GetAssetPathAsync(assetpath).GetAwaiter().GetResult();
+    public static byte[]? GetAssetPath(string assetpath) => GetAssetPathAsync(assetpath).GetAwaiter().GetResult();
     #endregion
 }

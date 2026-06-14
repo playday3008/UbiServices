@@ -40,10 +40,7 @@ public partial class V3
         request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
-        RemMe rem = new()
-        {
-            RememberMe = true
-        };
+        RemMe rem = new() { RememberMe = true };
         request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
         return await Rest.PostAsync<LoginJson>(request);
@@ -64,10 +61,7 @@ public partial class V3
         request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
-        RemMe rem = new()
-        {
-            RememberMe = true
-        };
+        RemMe rem = new() { RememberMe = true };
         request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
         return await Rest.PostAsync<LoginJson>(request);
@@ -81,7 +75,12 @@ public partial class V3
     /// <param name="trustedId">Device Id</param>
     /// <param name="TrustedName">Device Name</param>
     /// <returns></returns>
-    public static async Task<LoginJson?> Login2FA_DeviceAsync(string tfaTicket, string tfaCode, string trustedId, string TrustedName)
+    public static async Task<LoginJson?> Login2FA_DeviceAsync(
+        string tfaTicket,
+        string tfaCode,
+        string trustedId,
+        string TrustedName
+    )
     {
         var request = new HttpRequestMessage(HttpMethod.Post, URL_Session);
 
@@ -93,11 +92,7 @@ public partial class V3
         RemMe rem = new()
         {
             RememberMe = true,
-            TrustedDevice = new()
-            {
-                FriendlyName = TrustedName,
-                Id = trustedId
-            }
+            TrustedDevice = new() { FriendlyName = TrustedName, Id = trustedId },
         };
         request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
@@ -117,10 +112,7 @@ public partial class V3
         request.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
-        RemMe rem = new()
-        {
-            RememberMe = true
-        };
+        RemMe rem = new() { RememberMe = true };
         request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
         return await Rest.PostAsync<LoginJson>(request);
@@ -141,10 +133,7 @@ public partial class V3
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
         request.Headers.TryAddWithoutValidation("Ubi-SessionId", session);
-        RemMe rem = new()
-        {
-            RememberMe = true
-        };
+        RemMe rem = new() { RememberMe = true };
         request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
         return await Rest.PostAsync<LoginJson>(request);
@@ -165,10 +154,7 @@ public partial class V3
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
         request.Headers.TryAddWithoutValidation("Ubi-RememberDeviceTicket", rememberDeviceTicket);
-        RemMe rem = new()
-        {
-            RememberMe = true
-        };
+        RemMe rem = new() { RememberMe = true };
         request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
         return await Rest.PostAsync<LoginJson>(request);
@@ -183,10 +169,7 @@ public partial class V3
         request.Headers.TryAddWithoutValidation("Ubi-RequestedPlatformType", "uplay");
         request.Headers.TryAddWithoutValidation("Ubi-AppId", AppID);
         request.Headers.TryAddWithoutValidation("Ubi-RememberDeviceTicket", rememberDeviceTicket);
-        RemMe rem = new()
-        {
-            RememberMe = true
-        };
+        RemMe rem = new() { RememberMe = true };
         request.Content = new StringContent(JsonSerializer.Serialize(rem), Encoding.UTF8, "application/json");
 
         return await Rest.PostAsync<LoginJson>(request);
@@ -195,42 +178,41 @@ public partial class V3
     #region Deprecated Sync Wrappers
     /// <summary>See <see cref="LoginAsync(string, string)"/>.</summary>
     [Obsolete("Use LoginAsync instead")]
-    public static LoginJson? Login(string email, string password)
-        => LoginAsync(email, password).GetAwaiter().GetResult();
+    public static LoginJson? Login(string email, string password) =>
+        LoginAsync(email, password).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="LoginBase64Async"/>.</summary>
     [Obsolete("Use LoginBase64Async instead")]
-    public static LoginJson? LoginBase64(string b64)
-        => LoginBase64Async(b64).GetAwaiter().GetResult();
+    public static LoginJson? LoginBase64(string b64) => LoginBase64Async(b64).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="Login2FAAsync"/>.</summary>
     [Obsolete("Use Login2FAAsync instead")]
-    public static LoginJson? Login2FA(string tfaTicket, string tfaCode)
-        => Login2FAAsync(tfaTicket, tfaCode).GetAwaiter().GetResult();
+    public static LoginJson? Login2FA(string tfaTicket, string tfaCode) =>
+        Login2FAAsync(tfaTicket, tfaCode).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="Login2FA_DeviceAsync"/>.</summary>
     [Obsolete("Use Login2FA_DeviceAsync instead")]
-    public static LoginJson? Login2FA_Device(string tfaTicket, string tfaCode, string trustedId, string TrustedName)
-        => Login2FA_DeviceAsync(tfaTicket, tfaCode, trustedId, TrustedName).GetAwaiter().GetResult();
+    public static LoginJson? Login2FA_Device(string tfaTicket, string tfaCode, string trustedId, string TrustedName) =>
+        Login2FA_DeviceAsync(tfaTicket, tfaCode, trustedId, TrustedName).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="LoginRememberAsync"/>.</summary>
     [Obsolete("Use LoginRememberAsync instead")]
-    public static LoginJson? LoginRemember(string rememberTicket)
-        => LoginRememberAsync(rememberTicket).GetAwaiter().GetResult();
+    public static LoginJson? LoginRemember(string rememberTicket) =>
+        LoginRememberAsync(rememberTicket).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="LoginRenewAsync"/>.</summary>
     [Obsolete("Use LoginRenewAsync instead")]
-    public static LoginJson? LoginRenew(string ticket, string session)
-        => LoginRenewAsync(ticket, session).GetAwaiter().GetResult();
+    public static LoginJson? LoginRenew(string ticket, string session) =>
+        LoginRenewAsync(ticket, session).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="LoginRememberDeviceAsync"/>.</summary>
     [Obsolete("Use LoginRememberDeviceAsync instead")]
-    public static LoginJson? LoginRememberDevice(string rememberTicket, string rememberDeviceTicket)
-        => LoginRememberDeviceAsync(rememberTicket, rememberDeviceTicket).GetAwaiter().GetResult();
+    public static LoginJson? LoginRememberDevice(string rememberTicket, string rememberDeviceTicket) =>
+        LoginRememberDeviceAsync(rememberTicket, rememberDeviceTicket).GetAwaiter().GetResult();
 
     /// <summary>See <see cref="LoginB64DeviceAsync"/>.</summary>
     [Obsolete("Use LoginB64DeviceAsync instead")]
-    public static LoginJson? LoginB64Device(string b64, string rememberDeviceTicket)
-        => LoginB64DeviceAsync(b64, rememberDeviceTicket).GetAwaiter().GetResult();
+    public static LoginJson? LoginB64Device(string b64, string rememberDeviceTicket) =>
+        LoginB64DeviceAsync(b64, rememberDeviceTicket).GetAwaiter().GetResult();
     #endregion
 }
